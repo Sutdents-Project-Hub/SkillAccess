@@ -3,6 +3,7 @@
 import Image from "next/image"
 import { ArrowDown, ArrowRight, Check, ChevronRight, CircleHelp, ClipboardList, Languages, Settings2, Store, Volume2, VolumeX } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
+import { focusContent } from "./navigation"
 import { Exercise } from "./exercise"
 import { TaskArt } from "./illustrations"
 import { Portfolio } from "./portfolio"
@@ -20,6 +21,7 @@ export default function Home() {
   const options = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const library = useRef<HTMLElement>(null)
+  const homeOrigin = useRef<{ y: number; id: string } | null>(null)
   const speech = useRef<SpeechSynthesisUtterance | null>(null)
   const { language, attempt, records } = state
   const t = (zh: string, en: string) => local(language, [zh, en])
@@ -104,15 +106,25 @@ export default function Home() {
       setSpeechState("failed")
     }
   }
-  function go(next: View) {
+  function go(next: View, restoreHome = false) {
     stopSpeech()
+    if (next === view && next !== "practice") return
+    if ((next === "portfolio" && view === "home") || (next === "home" && !restoreHome)) homeOrigin.current = null
     setView(next)
     requestAnimationFrame(() => {
-      main.current?.querySelector("h1")?.focus()
-      window.scrollTo(0, 0)
+      const origin = restoreHome ? homeOrigin.current : null
+      if (origin) {
+        window.scrollTo({ top: origin.y, behavior: "instant" })
+        focusContent(document.getElementById(origin.id) ?? library.current?.querySelector("h2"))
+      } else {
+        focusContent(main.current?.querySelector("h1"))
+      }
     })
   }
-  function start(task: TaskId, restart = false) {
+  function start(task: TaskId, restart = false, sourceId = "start-practice") {
+    if (view === "home") {
+      homeOrigin.current = { y: window.scrollY, id: sourceId }
+    }
     const next = restart ? newAttempt(task, records) : state.drafts[task] ?? newAttempt(task, records)
     save(saveAttempt(state, next))
     go("practice")
@@ -154,6 +166,7 @@ export default function Home() {
 
     <main id="main" ref={main} className="shell" tabIndex={-1}>
       {storageFailed && <div className="storage-note" role="status">{t("此瀏覽器無法儲存。你仍可練習，關閉或重新整理頁面後這次的進度可能會消失。", "This browser can’t save changes. You can keep practicing, but this session’s progress may be lost when you close or reload the page.")}</div>}
+      <div key={view} className="view-content" data-view={view}>
       {view === "home" && <>
         <section className="hero">
           <div className="hero-content">
@@ -161,7 +174,7 @@ export default function Home() {
             <h1 tabIndex={-1}>{t("門市技能，", "Learn the shop.")}<br/><span>{t("照自己的步調練。", "Find your pace.")}</span></h1>
             <p className="hero-description">{t("從揀貨到找零，一步一步完成門市小任務。練熟之後，把願意分享的成果帶走。", "From picking orders to making change, practice everyday retail tasks one step at a time. Share the work you choose.")}</p>
             <div className="hero-actions">
-              <button type="button" className="primary" disabled={!ready} onClick={() => start(currentTask)}>{resume ? t("繼續練習", "Resume practice") : t("開始練習", "Start practicing")}<ArrowRight size={19}/></button>
+              <button type="button" id="start-practice" className="primary" disabled={!ready} onClick={() => start(currentTask)}>{resume ? t("繼續練習", "Resume practice") : t("開始練習", "Start practicing")}<ArrowRight size={19}/></button>
               <button type="button" className="plain-button" onClick={() => { library.current?.querySelector("h2")?.focus(); library.current?.scrollIntoView({ block: "start" }) }}>{t("選擇任務", "Choose a task")}<ArrowDown size={17}/></button>
             </div>
           </div>
@@ -174,7 +187,7 @@ export default function Home() {
           </div>
           <ol className="task-list">
             {taskIds.map((id) => <li key={id}>
-              <button type="button" disabled={!ready} className="task-control" onClick={() => start(id)}>
+              <button type="button" disabled={!ready} id={`task-${id}`} className="task-control" onClick={() => start(id, false, `task-${id}`)}>
                 <div className={`task-art art-${id}`}><TaskArt task={id}/></div>
                 <span className="task-copy"><strong>{local(language, tasks[id].title)}</strong><small>{local(language, tasks[id].intro)}</small>
                   {completed.has(id) && <span className="done"><Check size={14}/>{t("已完成", "Complete")}</span>}
@@ -187,8 +200,9 @@ export default function Home() {
       </>}
       {view === "practice" && attempt && <Exercise key={`${attempt.task}-${attempt.variant}`} attempt={attempt} language={language} simple={state.simple}
         onUpdate={(next) => { if (next.step !== attempt.step) stopSpeech(); save(saveAttempt(state, next)) }} onComplete={complete}
-        onBack={() => go("home")} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")} renderSpeech={speechButton}/>}
-      {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home")}/>}
+        onBack={() => go("home", true)} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")} renderSpeech={speechButton}/>}
+      {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home", true)}/>}
+      </div>
     </main>
     <footer className="site-footer shell"><span>SkillAccess</span><span>NFTE Fifth Third Skills for Success</span></footer>
     <dialog ref={options} onClose={() => setConfirmReset(false)} aria-labelledby="settings-title">

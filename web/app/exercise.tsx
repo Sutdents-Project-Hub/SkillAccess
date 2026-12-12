@@ -2,6 +2,7 @@
 
 import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CircleHelp, Coins, Minus, Plus } from "lucide-react"
 import { useRef, useState } from "react"
+import { focusContent } from "./navigation"
 import { Merchandise, TaskArt } from "./illustrations"
 import { coinTotal, coins, limits, local, products, scenarioFor, tasks, validate, type Attempt, type Language } from "../lib/practice"
 
@@ -30,7 +31,7 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
   function toStep(next: 0 | 1) {
     setHint(false)
     update({ ...attempt, step: next })
-    requestAnimationFrame(() => { heading.current?.focus(); window.scrollTo(0, 0) })
+    requestAnimationFrame(() => focusContent(heading.current))
   }
   function adjust(index: number, change: number) {
     const next = values.map((value, i) => i === index ? Math.max(0, Math.min(caps[i], value + change)) : value)
@@ -43,7 +44,7 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
     next[index] = values[target]
     next[target] = values[index]
     update({ ...attempt, values: next })
-    requestAnimationFrame(() => document.getElementById(`shelf-${next[target]}-${target === 0 || target === next.length - 1 ? -change : change}`)?.focus())
+    requestAnimationFrame(() => focusContent(document.getElementById(`shelf-${next[target]}-${target === 0 || target === next.length - 1 ? -change : change}`)))
   }
   function submit(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -52,7 +53,7 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
     if (errors.length) return
     setHint(false)
     onComplete()
-    requestAnimationFrame(() => { heading.current?.focus(); window.scrollTo(0, 0) })
+    requestAnimationFrame(() => focusContent(heading.current))
   }
   const productName = (index: number) => local(language, products[index])
   const date = (value: string) => {
@@ -87,7 +88,7 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
           {info.steps.map((label, i) => <li key={i} aria-current={step === i ? "step" : undefined}><span>{step > i ? <Check size={14}/> : i + 1}</span>{local(language, label)}</li>)}
         </ol>
       </aside>
-      <div className="work-surface">
+      <div className="work-surface" data-step={step}>
         <div className="work-heading">
           <div>
             <p className="eyebrow">{step === 2 ? t("已完成", "COMPLETE") : t(`步驟 ${step + 1}／2`, `STEP ${step + 1} OF 2`)}</p>

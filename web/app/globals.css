@@ -218,11 +218,20 @@ dialog::backdrop { background: #172449a3; }
 @media (max-width: 360px) {
   .exercise-list li { flex-wrap: wrap; }
 }
+/* View nodes mount on navigation; alternate names replay on step changes only. */
+@keyframes content-enter { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+@keyframes content-change { from { opacity: .4; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.view-content, .work-surface { animation-duration: 160ms; animation-timing-function: ease-out; }
+.view-content[data-view="home"], .view-content[data-view="portfolio"],
+.work-surface[data-step="0"], .work-surface[data-step="2"] { animation-name: content-enter; }
+.work-surface[data-step="1"] { animation-name: content-change; }
+h1[tabindex], h2[tabindex], .task-control { scroll-margin-block: 16px; }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
 }
 @media print {
   @page { margin: 15mm; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
   .site-header, .site-footer, .skip, .no-print, dialog, .storage-note { display: none !important; }
   body { background: #fff; }
   #main { width: 100%; margin: 0; }
