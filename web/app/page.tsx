@@ -23,6 +23,8 @@ export default function Home() {
   const speech = useRef<SpeechSynthesisUtterance | null>(null)
   const { language, attempt, records } = state
   const t = (zh: string, en: string) => local(language, [zh, en])
+  const languageName = t("English", "繁體中文")
+  const shortLanguageName = t("EN", "中文")
   const completed = new Set(records.map((record) => record.task))
   const resume = attempt && attempt.step < 2 ? attempt.task : taskIds.find((id) => state.drafts[id])
   const currentTask = resume ?? taskIds.find((id) => !completed.has(id)) ?? taskIds[0]
@@ -141,7 +143,11 @@ export default function Home() {
         <button type="button" aria-current={view === "portfolio" ? "page" : undefined} onClick={() => go("portfolio")}>{t("我的成果", "My work")}</button>
       </nav>
       <div className="header-tools">
-        <button type="button" className="secondary language" lang={language === "zh" ? "en" : "zh-Hant"} aria-label={t("English", "繁體中文")} onClick={() => save({ ...state, language: language === "zh" ? "en" : "zh" })}><Languages size={18}/><span className="language-full">{t("English", "繁體中文")}</span><span className="language-short" aria-hidden="true">{t("EN", "中文")}</span></button>
+        <button type="button" className="secondary language" lang={language === "zh" ? "en" : "zh-Hant"} aria-label={`${shortLanguageName} · ${languageName}`} onClick={() => save({ ...state, language: language === "zh" ? "en" : "zh" })}>
+          <Languages size={18}/>
+          <span className="language-full">{languageName}</span>
+          <span className="language-short" aria-hidden="true">{shortLanguageName}</span>
+        </button>
         <button type="button" className="icon-button settings-button" aria-label={t("學習設定", "Learning settings")} onClick={() => options.current?.showModal()}><Settings2 size={20}/></button>
       </div>
     </div></header>
