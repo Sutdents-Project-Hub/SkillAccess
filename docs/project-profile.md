@@ -20,7 +20,7 @@
 
 ## 元件
 
-- `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, build，technology_source=`specified`
+- `web`：path=`web`，kind=`web`，framework=`Next.js`，package_manager=`pnpm`，quality=lint, typecheck, test, build，technology_source=`specified`
 
 ## 功能領域
 
@@ -36,9 +36,9 @@
 
 - 目前沒有額外 concern
 
-## 假設
+## 介面
 
-- 繁體中文與英文介面。
+- 預設繁體中文，可切換英文。
 
 ## 未決定事項
 
