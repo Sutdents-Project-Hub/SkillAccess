@@ -115,7 +115,7 @@ export default function Home() {
       const origin = restoreHome ? homeOrigin.current : null
       if (origin) {
         window.scrollTo({ top: origin.y, behavior: "instant" })
-        focusContent(document.getElementById(origin.id) ?? library.current?.querySelector("h2"))
+        focusContent(document.getElementById(origin.id) ?? library.current?.querySelector("h2"), true)
       } else {
         focusContent(main.current?.querySelector("h1"))
       }
