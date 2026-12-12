@@ -1,5 +1,7 @@
 # SkillAccess
 
+[兩頁備賽報告 PDF](docs/brief.pdf) · [手機閱讀版](docs/brief.html) · [研究與驗證依據](docs/competition.md)
+
 > 目前階段：競賽／展示｜部署：目前不部署
 
 ## 專案簡介
