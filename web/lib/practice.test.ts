@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { coinTotal, coins, freshState, initialValues, newAttempt, readState, saveAttempt, scenarioFor, taskIds, validate, variantCount, type Scenario } from "./practice.ts"
+import { coinTotal, coins, countScenarios, formatExpiry, freshState, initialValues, newAttempt, readState, saveAttempt, scenarioFor, taskIds, validate, variantCount, worksheetAnswer, type RecordItem, type Scenario } from "./practice.ts"
 
 function solve(scenario: Scenario): number[] {
   if (scenario.kind === "shelf") return [...scenario.labels].sort().map((label) => scenario.labels.indexOf(label))
@@ -32,6 +32,47 @@ for (const task of taskIds) {
 
 test("the till uses Taiwanese dollar denominations", () => {
   assert.deepEqual(coins, [50, 20, 10, 5, 1])
+})
+
+for (const task of taskIds) {
+  test(`${task}: the offline answers solve all three scenarios using the supplied data`, () => {
+    for (let variant = 0; variant < variantCount; variant++) {
+      const scenario = scenarioFor(task, variant)
+      const result = worksheetAnswer(scenario)
+      assert.ok(result)
+      assert.deepEqual(validate(scenario, result), [])
+      if (scenario.kind === "change") {
+        assert.equal(result.length, scenario.available.length)
+        assert.ok(result.every((count, i) => Number.isInteger(count) && count >= 0 && count <= scenario.available[i]))
+        assert.equal(coinTotal(result), [23, 37, 11][variant])
+      } else if (scenario.kind === "shelf") {
+        assert.deepEqual(result.map((index) => scenario.labels[index]), [...scenario.labels].sort())
+      } else {
+        assert.deepEqual(result, solve(scenario))
+      }
+    }
+  })
+}
+
+test("the worksheet coin example can skip an available denomination and detects an impossible till", () => {
+  const scenario: Scenario = { kind: "change", price: 50, paid: 110, available: [1, 3, 0, 0, 0] }
+  assert.deepEqual(worksheetAnswer(scenario), [0, 3, 0, 0, 0])
+  assert.equal(worksheetAnswer({ ...scenario, available: [1, 2, 0, 0, 0] }), null)
+})
+
+test("worksheet and online expiry dates can be read in both languages", () => {
+  assert.equal(formatExpiry("zh", "08-05"), "8 月 5 日")
+  assert.equal(formatExpiry("en", "08-05"), "Aug 5")
+})
+
+test("scenario coverage deduplicates valid saved records within one task", () => {
+  const variants = [0, 1, 2, 0, 1]
+  const records: RecordItem[] = variants.map((variant) => ({ task: "pick", variant, at: "2026-12-12", values: solve(scenarioFor("pick", variant)) }))
+  records.push({ task: "check", variant: 2, at: "2026-12-12", values: solve(scenarioFor("check", 2)) })
+  const saved = readState(JSON.stringify({ ...freshState(), records })).records
+  assert.equal(countScenarios(saved, "pick"), 3)
+  assert.equal(countScenarios(saved, "check"), 1)
+  assert.equal(countScenarios(saved, "stock"), 0)
 })
 
 test("replay advances to a different scenario and cycles", () => {

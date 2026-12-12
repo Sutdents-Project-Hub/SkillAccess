@@ -81,10 +81,40 @@ export function coinTotal(values: number[]) {
   return coins.reduce((sum, coin, index) => sum + coin * values[index], 0)
 }
 
+export function formatExpiry(language: Language, value: string) {
+  const [month, day] = value.split("-").map(Number)
+  if (language === "zh") return `${month} 月 ${day} 日`
+  return new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, month - 1, day)))
+}
+
+function shelfOrder(labels: string[]) {
+  return labels.map((_, index) => index).sort((a, b) => labels[a].localeCompare(labels[b]))
+}
+
+// Try larger coins first, backtracking when the remaining denominations cannot make the amount.
+function findCoins(available: number[], remaining: number, index = 0): number[] | null {
+  if (index === coins.length) return remaining === 0 ? [] : null
+  const max = Math.min(available[index], Math.floor(remaining / coins[index]))
+  for (let count = max; count >= 0; count--) {
+    const rest = findCoins(available, remaining - count * coins[index], index + 1)
+    if (rest) return [count, ...rest]
+  }
+  return null
+}
+
+type ChangeScenario = Extract<Scenario, { kind: "change" }>
+
+export function worksheetAnswer(scenario: Exclude<Scenario, ChangeScenario>): number[]
+export function worksheetAnswer(scenario: Scenario): number[] | null
+export function worksheetAnswer(scenario: Scenario): number[] | null {
+  if (scenario.kind === "shelf") return shelfOrder(scenario.labels)
+  if (scenario.kind === "change") return findCoins(scenario.available, scenario.paid - scenario.price)
+  return scenario.rows.map((row) => row.target - (scenario.kind === "stock" ? row.initial : 0))
+}
+
 export function validate(scenario: Scenario, values: number[]): number[] {
   if (scenario.kind === "shelf") {
-    const dates = [...scenario.labels].sort()
-    return dates.flatMap((date, index) => scenario.labels[values[index]] === date ? [] : [index])
+    return shelfOrder(scenario.labels).flatMap((label, index) => scenario.labels[values[index]] === scenario.labels[label] ? [] : [index])
   }
   if (scenario.kind === "change") return coinTotal(values) === scenario.paid - scenario.price ? [] : [0]
   return scenario.rows.flatMap((row, index) => values[index] + (scenario.kind === "stock" ? row.initial : 0) === row.target ? [] : [index])
@@ -98,6 +128,11 @@ export function limits(scenario: Scenario) {
 
 export type Attempt = { task: TaskId; variant: number; step: 0 | 1 | 2; values: number[] }
 export type RecordItem = { task: TaskId; variant: number; at: string; values: number[] }
+
+export function countScenarios(records: RecordItem[], task: TaskId) {
+  return new Set(records.filter((record) => record.task === task).map((record) => record.variant)).size
+}
+
 export type State = {
   language: Language; large: boolean; contrast: boolean; simple: boolean
   attempt: Attempt | null; drafts: Partial<Record<TaskId, Attempt>>; records: RecordItem[]

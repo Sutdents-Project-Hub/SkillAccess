@@ -4,7 +4,7 @@ import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CircleHelp, Coins, Mi
 import { useRef, useState } from "react"
 import { focusContent } from "./navigation"
 import { Merchandise, TaskArt } from "./illustrations"
-import { coinTotal, coins, limits, local, products, scenarioFor, tasks, validate, type Attempt, type Language } from "../lib/practice"
+import { coinTotal, coins, formatExpiry, limits, local, products, scenarioFor, tasks, validate, type Attempt, type Language } from "../lib/practice"
 
 type Props = {
   attempt: Attempt; language: Language; simple: boolean
@@ -56,10 +56,7 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
     requestAnimationFrame(() => focusContent(heading.current))
   }
   const productName = (index: number) => local(language, products[index])
-  const date = (value: string) => {
-    const [month, day] = value.split("-").map(Number)
-    return t(`${month} 月 ${day} 日`, new Intl.DateTimeFormat("en", { month: "short", day: "numeric", timeZone: "UTC" }).format(new Date(Date.UTC(2026, month - 1, day))))
-  }
+  const date = (value: string) => formatExpiry(language, value)
   const stepTitle = step === 2 ? t("完成練習！", "Practice complete!") : local(language, info.steps[step])
   const speechDetail = scenario.kind === "shelf"
     ? scenario.labels.map((value, i) => `${t("商品", "Item")} ${i + 1}，${date(value)}`).join("。")

@@ -1,15 +1,16 @@
 "use client"
 
 import Image from "next/image"
-import { ArrowDown, ArrowRight, Check, ChevronRight, CircleHelp, ClipboardList, Languages, Settings2, Store, Volume2, VolumeX } from "lucide-react"
+import { ArrowDown, ArrowRight, Check, ChevronRight, CircleHelp, ClipboardList, FileText, Languages, Settings2, Store, Volume2, VolumeX } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 import { focusContent } from "./navigation"
 import { Exercise } from "./exercise"
 import { TaskArt } from "./illustrations"
 import { Portfolio } from "./portfolio"
+import { Worksheet } from "./worksheet"
 import { freshState, local, newAttempt, readState, saveAttempt, storageKey, taskIds, tasks, type State, type TaskId } from "../lib/practice"
 
-type View = "home" | "practice" | "portfolio"
+type View = "home" | "practice" | "portfolio" | "worksheet"
 
 export default function Home() {
   const [state, setState] = useState(freshState)
@@ -129,6 +130,10 @@ export default function Home() {
     save(saveAttempt(state, next))
     go("practice")
   }
+  function openWorksheet() {
+    homeOrigin.current = { y: window.scrollY, id: "open-worksheet" }
+    go("worksheet")
+  }
   function complete() {
     if (!attempt || attempt.step !== 1) return
     stopSpeech()
@@ -149,9 +154,9 @@ export default function Home() {
   return <>
     <a className="skip" href="#main">{t("跳到主要內容", "Skip to main content")}</a>
     <header className="site-header"><div className="shell header-layout">
-      <button type="button" className="brand" onClick={() => go("home")} aria-label={t("SkillAccess 練習首頁", "SkillAccess practice home")}><span className="brand-icon"><Store size={23}/></span><span>Skill<span className="brand-accent">Access</span></span></button>
+      <button type="button" className="brand" onClick={() => go("home", view === "worksheet")} aria-label={t("SkillAccess 練習首頁", "SkillAccess practice home")}><span className="brand-icon"><Store size={23}/></span><span>Skill<span className="brand-accent">Access</span></span></button>
       <nav aria-label={t("主要導覽", "Main navigation")}>
-        <button type="button" aria-current={view !== "portfolio" ? "page" : undefined} onClick={() => go("home")}>{t("門市練習", "Practice")}</button>
+        <button type="button" aria-current={view === "home" || view === "practice" ? "page" : undefined} onClick={() => go("home", view === "worksheet")}>{t("門市練習", "Practice")}</button>
         <button type="button" aria-current={view === "portfolio" ? "page" : undefined} onClick={() => go("portfolio")}>{t("我的成果", "My work")}</button>
       </nav>
       <div className="header-tools">
@@ -165,7 +170,7 @@ export default function Home() {
     </div></header>
 
     <main id="main" ref={main} className="shell" tabIndex={-1}>
-      {storageFailed && <div className="storage-note" role="status">{t("此瀏覽器無法儲存。你仍可練習，關閉或重新整理頁面後這次的進度可能會消失。", "This browser can’t save changes. You can keep practicing, but this session’s progress may be lost when you close or reload the page.")}</div>}
+      {storageFailed && view !== "worksheet" && <div className="storage-note" role="status">{t("此瀏覽器無法儲存。你仍可練習，關閉或重新整理頁面後這次的進度可能會消失。", "This browser can’t save changes. You can keep practicing, but this session’s progress may be lost when you close or reload the page.")}</div>}
       <div key={view} className="view-content" data-view={view}>
       {view === "home" && <>
         <section className="hero">
@@ -177,6 +182,7 @@ export default function Home() {
               <button type="button" id="start-practice" className="primary" disabled={!ready} onClick={() => start(currentTask)}>{resume ? t("繼續練習", "Resume practice") : t("開始練習", "Start practicing")}<ArrowRight size={19}/></button>
               <button type="button" className="plain-button" onClick={() => { library.current?.querySelector("h2")?.focus(); library.current?.scrollIntoView({ block: "start" }) }}>{t("選擇任務", "Choose a task")}<ArrowDown size={17}/></button>
             </div>
+            <button type="button" id="open-worksheet" className="plain-button worksheet-entry" onClick={openWorksheet}><FileText size={18} aria-hidden="true"/>{t("離線實作單", "Offline worksheets")}</button>
           </div>
           <Image className="hero-art" src="/storefront.svg" alt={t("街角小店，珊瑚色遮陽篷下是擺滿商品的櫥窗。", "A corner shop with a coral awning and merchandise in the window.")} width={650} height={410} unoptimized preload/>
         </section>
@@ -202,6 +208,7 @@ export default function Home() {
         onUpdate={(next) => { if (next.step !== attempt.step) stopSpeech(); save(saveAttempt(state, next)) }} onComplete={complete}
         onBack={() => go("home", true)} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")} renderSpeech={speechButton}/>}
       {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home", true)}/>}
+      {view === "worksheet" && <Worksheet language={language} onBack={() => go("home", true)}/>}
       </div>
     </main>
     <footer className="site-footer shell"><span>SkillAccess</span><span>NFTE Fifth Third Skills for Success</span></footer>
