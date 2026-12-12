@@ -1,6 +1,6 @@
 "use client"
 
-import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CircleHelp, Coins, Minus, Plus } from "lucide-react"
+import { ArrowDown, ArrowLeft, ArrowRight, ArrowUp, Check, CircleHelp, Coins, FileText, Minus, Plus } from "lucide-react"
 import { useRef, useState } from "react"
 import { focusContent } from "./navigation"
 import { Merchandise, TaskArt } from "./illustrations"
@@ -9,11 +9,11 @@ import { coinTotal, coins, formatExpiry, limits, local, products, scenarioFor, t
 type Props = {
   attempt: Attempt; language: Language; simple: boolean
   onUpdate: (attempt: Attempt) => void; onComplete: () => void
-  onBack: () => void; onReplay: () => void; onPortfolio: () => void
+  onBack: () => void; onReplay: () => void; onPortfolio: () => void; onWorksheet: () => void
   renderSpeech: (text: string) => React.ReactNode
 }
 
-export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBack, onReplay, onPortfolio, renderSpeech }: Props) {
+export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBack, onReplay, onPortfolio, onWorksheet, renderSpeech }: Props) {
   const t = (zh: string, en: string) => local(language, [zh, en])
   const { task, step, values, variant } = attempt
   const info = tasks[task]
@@ -96,7 +96,8 @@ export function Exercise({ attempt, language, simple, onUpdate, onComplete, onBa
         {step === 2 ? <div className="completion">
           <p>{local(language, info.proof)}{t("。這次操作已存進我的成果。", ". This attempt was added to My work.")}</p>
           <div className="actions"><button className="primary" onClick={onPortfolio}>{t("查看我的成果", "View my work")}<ArrowRight size={18}/></button>
-          <button className="secondary" onClick={onReplay}>{t("挑戰下一個情境", "Try the next scenario")}</button></div>
+          <button className="secondary" onClick={onReplay}>{t("挑戰下一個情境", "Try the next scenario")}</button>
+          <button id="practice-worksheet" className="secondary" onClick={onWorksheet}><FileText size={18} aria-hidden="true"/>{t("換一題做紙本實作", "Try another scenario on paper")}</button></div>
         </div> : <form onSubmit={submit}>
           {!simple && <p className="work-intro">{step === 0 ? t("先看看這次會用到的資料。準備好就繼續。", "Look over the information and continue when you’re ready.") : t("照情境調整內容，準備好再核對。", "Make your changes, then check your work when you’re ready.")}</p>}
           {scenario.kind === "shelf" ? <ol className="exercise-list" aria-label={step === 0 ? t("商品日期", "Product dates") : t("由前到後的排序", "Shelf order from front to back")}>

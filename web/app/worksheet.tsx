@@ -118,15 +118,20 @@ function WorksheetPreview({ task, variant, language }: { task: TaskId; variant: 
   </article>
 }
 
-export function Worksheet({ language, onBack }: { language: Language; onBack: () => void }) {
-  const [task, setTask] = useState<TaskId>(taskIds[0])
-  const [variant, setVariant] = useState(0)
+export function Worksheet({ language, initialTask, initialVariant, fromCompletion, onBack }: {
+  language: Language; initialTask: TaskId; initialVariant: number; fromCompletion: boolean; onBack: () => void
+}) {
+  const [task, setTask] = useState(initialTask)
+  const [variant, setVariant] = useState(initialVariant)
   const t = (zh: string, en: string) => local(language, [zh, en])
   return <section className="worksheet">
     <div className="worksheet-intro no-print">
-      <button className="back-button" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true"/>{t("返回練習首頁", "Back to practice home")}</button>
+      <button className="back-button" type="button" onClick={onBack}><ArrowLeft size={18} aria-hidden="true"/>{fromCompletion
+        ? t("返回練習完成頁", "Back to completed practice")
+        : t("返回練習首頁", "Back to practice home")}</button>
       <h1 tabIndex={-1}>{t("離線實作單", "Offline worksheets")}</h1>
       <p>{t("用手邊的物品練習門市工作。選一個任務，預覽後列印一張 A4，或存成 PDF 帶著做。", "Practice retail tasks with what you have on hand. Pick a task and preview it, then print one A4 sheet or save it as a PDF to use offline.")}</p>
+      <p>{t("紙本實作不會加入線上練習紀錄。", "Paper practice doesn’t add to your online records.")}</p>
     </div>
     <div className="worksheet-toolbar no-print">
       <div className="worksheet-picker">
@@ -135,13 +140,19 @@ export function Worksheet({ language, onBack }: { language: Language; onBack: ()
           {taskIds.map((id) => <option key={id} value={id}>{local(language, tasks[id].title)}</option>)}
         </select>
       </div>
-      <div className="worksheet-scenario">
-        <span role="status">{t(`情境 ${variant + 1}／${variantCount}`, `Scenario ${variant + 1} of ${variantCount}`)}</span>
-        <button type="button" className="secondary" onClick={() => setVariant((current) => (current + 1) % variantCount)}><RefreshCw size={17} aria-hidden="true"/>{t("換個情境", "Next scenario")}</button>
+      <div className="worksheet-picker worksheet-scenario-picker">
+        <label htmlFor="worksheet-scenario">{t("情境編號", "Scenario number")}</label>
+        <select id="worksheet-scenario" value={variant} onChange={(event) => setVariant(Number(event.target.value))}>
+          {Array.from({ length: variantCount }, (_, i) => <option key={i} value={i}>{i + 1}</option>)}
+        </select>
       </div>
+      <button type="button" className="secondary" onClick={() => setVariant((current) => (current + 1) % variantCount)}><RefreshCw size={17} aria-hidden="true"/>{t("換個情境", "Next scenario")}</button>
       <button type="button" className="primary" onClick={() => window.print()}><Printer size={18} aria-hidden="true"/>{t("列印／存成 PDF", "Print / Save PDF")}</button>
     </div>
-    <p className="worksheet-preview-note no-print"><FileText size={17} aria-hidden="true"/>{t("實作單預覽 · 1 張 A4", "Worksheet preview · 1 A4 page")}</p>
+    <p className="worksheet-preview-note no-print" role="status"><FileText size={17} aria-hidden="true"/>{t(
+      `${local(language, tasks[task].title)} · 情境 ${variant + 1} · 1 張 A4`,
+      `${local(language, tasks[task].title)} · Scenario ${variant + 1} · 1 A4 page`,
+    )}</p>
     <WorksheetPreview key={`${task}-${variant}`} task={task} variant={variant} language={language}/>
   </section>
 }

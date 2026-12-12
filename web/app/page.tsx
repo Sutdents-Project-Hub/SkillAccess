@@ -8,13 +8,15 @@ import { Exercise } from "./exercise"
 import { TaskArt } from "./illustrations"
 import { Portfolio } from "./portfolio"
 import { Worksheet } from "./worksheet"
-import { freshState, local, newAttempt, readState, saveAttempt, storageKey, taskIds, tasks, type State, type TaskId } from "../lib/practice"
+import { freshState, local, newAttempt, readState, saveAttempt, storageKey, taskIds, tasks, worksheetVariant, type State, type TaskId } from "../lib/practice"
 
 type View = "home" | "practice" | "portfolio" | "worksheet"
+type FocusOrigin = { y: number; id: string }
 
 export default function Home() {
   const [state, setState] = useState(freshState)
   const [view, setView] = useState<View>("home")
+  const [worksheet, setWorksheet] = useState<{ task: TaskId; variant: number; completionOrigin?: FocusOrigin }>({ task: taskIds[0], variant: 0 })
   const [storageFailed, setStorageFailed] = useState(false)
   const [ready, setReady] = useState(false)
   const [speechState, setSpeechState] = useState<"ready" | "unsupported" | "failed" | "speaking">("unsupported")
@@ -22,7 +24,7 @@ export default function Home() {
   const options = useRef<HTMLDialogElement>(null)
   const main = useRef<HTMLElement>(null)
   const library = useRef<HTMLElement>(null)
-  const homeOrigin = useRef<{ y: number; id: string } | null>(null)
+  const homeOrigin = useRef<FocusOrigin | null>(null)
   const speech = useRef<SpeechSynthesisUtterance | null>(null)
   const { language, attempt, records } = state
   const t = (zh: string, en: string) => local(language, [zh, en])
@@ -107,13 +109,12 @@ export default function Home() {
       setSpeechState("failed")
     }
   }
-  function go(next: View, restoreHome = false) {
+  function go(next: View, origin: FocusOrigin | null = null) {
     stopSpeech()
     if (next === view && next !== "practice") return
-    if ((next === "portfolio" && view === "home") || (next === "home" && !restoreHome)) homeOrigin.current = null
+    if ((next === "portfolio" && view === "home") || (next === "home" && !origin)) homeOrigin.current = null
     setView(next)
     requestAnimationFrame(() => {
-      const origin = restoreHome ? homeOrigin.current : null
       if (origin) {
         window.scrollTo({ top: origin.y, behavior: "instant" })
         focusContent(document.getElementById(origin.id) ?? library.current?.querySelector("h2"), true)
@@ -132,6 +133,16 @@ export default function Home() {
   }
   function openWorksheet() {
     homeOrigin.current = { y: window.scrollY, id: "open-worksheet" }
+    setWorksheet({ task: taskIds[0], variant: 0 })
+    go("worksheet")
+  }
+  function openPracticeWorksheet() {
+    if (!attempt || attempt.step !== 2) return
+    setWorksheet({
+      task: attempt.task,
+      variant: worksheetVariant(attempt.task, attempt.variant, records),
+      completionOrigin: { y: window.scrollY, id: "practice-worksheet" },
+    })
     go("worksheet")
   }
   function complete() {
@@ -154,9 +165,9 @@ export default function Home() {
   return <>
     <a className="skip" href="#main">{t("跳到主要內容", "Skip to main content")}</a>
     <header className="site-header"><div className="shell header-layout">
-      <button type="button" className="brand" onClick={() => go("home", view === "worksheet")} aria-label={t("SkillAccess 練習首頁", "SkillAccess practice home")}><span className="brand-icon"><Store size={23}/></span><span>Skill<span className="brand-accent">Access</span></span></button>
+      <button type="button" className="brand" onClick={() => go("home", view === "worksheet" ? homeOrigin.current : null)} aria-label={t("SkillAccess 練習首頁", "SkillAccess practice home")}><span className="brand-icon"><Store size={23}/></span><span>Skill<span className="brand-accent">Access</span></span></button>
       <nav aria-label={t("主要導覽", "Main navigation")}>
-        <button type="button" aria-current={view === "home" || view === "practice" ? "page" : undefined} onClick={() => go("home", view === "worksheet")}>{t("門市練習", "Practice")}</button>
+        <button type="button" aria-current={view === "home" || view === "practice" ? "page" : undefined} onClick={() => go("home", view === "worksheet" ? homeOrigin.current : null)}>{t("門市練習", "Practice")}</button>
         <button type="button" aria-current={view === "portfolio" ? "page" : undefined} onClick={() => go("portfolio")}>{t("我的成果", "My work")}</button>
       </nav>
       <div className="header-tools">
@@ -206,9 +217,12 @@ export default function Home() {
       </>}
       {view === "practice" && attempt && <Exercise key={`${attempt.task}-${attempt.variant}`} attempt={attempt} language={language} simple={state.simple}
         onUpdate={(next) => { if (next.step !== attempt.step) stopSpeech(); save(saveAttempt(state, next)) }} onComplete={complete}
-        onBack={() => go("home", true)} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")} renderSpeech={speechButton}/>}
-      {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home", true)}/>}
-      {view === "worksheet" && <Worksheet language={language} onBack={() => go("home", true)}/>}
+        onBack={() => go("home", homeOrigin.current)} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")}
+        onWorksheet={openPracticeWorksheet} renderSpeech={speechButton}/>}
+      {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home", homeOrigin.current)}/>}
+      {view === "worksheet" && <Worksheet language={language} initialTask={worksheet.task} initialVariant={worksheet.variant}
+        fromCompletion={Boolean(worksheet.completionOrigin)}
+        onBack={() => worksheet.completionOrigin ? go("practice", worksheet.completionOrigin) : go("home", homeOrigin.current)}/>}
       </div>
     </main>
     <footer className="site-footer shell"><span>SkillAccess</span><span>NFTE Fifth Third Skills for Success</span></footer>

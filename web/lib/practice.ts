@@ -55,15 +55,53 @@ export type Scenario =
   | { kind: "shelf"; labels: string[]; product: number }
   | { kind: "change"; paid: number; price: number; available: number[] }
 
-const variants = [
+// These first three scenarios are part of the saved-record format.
+const originalVariants = [
   { items: [0, 1, 2], order: [2, 1, 0], shelf: [3, 0, 2], stock: [4, 3, 4], packed: [1, 1, 2], dates: ["08-21", "08-05", "08-13"], price: 27, paid: 50 },
   { items: [3, 4, 5], order: [1, 0, 3], shelf: [2, 1, 0], stock: [4, 5, 4], packed: [1, 2, 2], dates: ["09-07", "08-25", "09-02"], price: 63, paid: 100 },
   { items: [2, 5, 0], order: [0, 2, 1], shelf: [0, 2, 3], stock: [3, 2, 5], packed: [2, 0, 1], dates: ["10-03", "09-14", "08-29"], price: 39, paid: 50 },
 ]
-export const variantCount = variants.length
+export const variantCount = 12
+
+const expiryOrders = [[0, 2, 1], [1, 0, 2], [2, 0, 1], [2, 1, 0], [1, 2, 0]]
+
+function generatedScenario(task: TaskId, index: number): Scenario {
+  const group = Math.floor(index / 3)
+  const position = index % 3
+  const items = [index, index + 1 + group, index + 3 + group].map((item) => item % products.length)
+
+  if (task === "shelf") {
+    const firstDay = 3 + index * 10
+    const dates = [firstDay, firstDay + 6 + position, firstDay + 18 + group]
+      .map((day) => new Date(Date.UTC(2026, 5, day)).toISOString().slice(5, 10))
+    return { kind: task, labels: expiryOrders[index % expiryOrders.length].map((i) => dates[i]), product: items[0] }
+  }
+  if (task === "change") {
+    const change = 14 + index * 4
+    const paid = position === 0 && change < 40 ? 50 : 100
+    // Two $20 coins, a $10, a $5 and four $1 coins cover every generated amount.
+    return { kind: task, paid, price: paid - change, available: [index % 2, 2, 1 + group % 2, 1 + position, 4 + index % 2] }
+  }
+
+  const order = [5 + position, 1 + group, 0]
+  const additions = [1 + position, 2 + group, 0]
+  const corrections = [1 + position, -1 - group, 0]
+  return { kind: task, rows: items.map((product, row) => {
+    const slot = (row + group) % items.length
+    if (task === "pick") return { product, target: order[slot], initial: 0 }
+    if (task === "stock") {
+      const initial = 1 + (index + row) % 4
+      return { product, target: initial + additions[slot], initial }
+    }
+    const target = order[slot] || 2
+    return { product, target, initial: target - corrections[slot] }
+  }) }
+}
 
 export function scenarioFor(task: TaskId, variant: number): Scenario {
-  const spec = variants[variant % variantCount] ?? variants[0]
+  const number = variant % variantCount
+  if (Number.isInteger(number) && number >= originalVariants.length) return generatedScenario(task, number - originalVariants.length)
+  const spec = originalVariants[number] ?? originalVariants[0]
   if (task === "shelf") return { kind: task, labels: spec.dates, product: spec.items[0] }
   if (task === "change") return { kind: task, paid: spec.paid, price: spec.price, available: [1, 3, 4, 5, 5] }
   const target = task === "stock" ? spec.stock : spec.order
@@ -131,6 +169,15 @@ export type RecordItem = { task: TaskId; variant: number; at: string; values: nu
 
 export function countScenarios(records: RecordItem[], task: TaskId) {
   return new Set(records.filter((record) => record.task === task).map((record) => record.variant)).size
+}
+
+export function worksheetVariant(task: TaskId, current: number, records: RecordItem[]) {
+  const practiced = new Set(records.filter((record) => record.task === task).map((record) => record.variant))
+  for (let offset = 1; offset < variantCount; offset++) {
+    const candidate = (current + offset) % variantCount
+    if (!practiced.has(candidate)) return candidate
+  }
+  return (current + 1) % variantCount
 }
 
 export type State = {
