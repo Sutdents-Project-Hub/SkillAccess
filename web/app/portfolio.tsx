@@ -1,19 +1,23 @@
 import { ArrowRight, FileCheck2, Printer } from "lucide-react"
 import { useEffect, useState } from "react"
-import { coins, countScenarios, local, products, scenarioFor, support, taskIds, tasks, variantCount, type Language, type RecordItem, type State } from "../lib/practice"
+import { coins, countScenarios, formatExpiry, local, outcomeLabel, products, scenarioFor, support, taskIds, tasks, variantCount, worksheetVariant, type Language, type RecordItem, type State } from "../lib/practice"
 
 function detail(record: RecordItem, language: Language) {
   const t = (zh: string, en: string) => local(language, [zh, en])
   const scenario = scenarioFor(record.task, record.variant)
-  if (scenario.kind === "shelf") return record.values.map((index) => scenario.labels[index]).join(" → ")
+  if (scenario.kind === "shelf") return record.values.map((index) => formatExpiry(language, scenario.labels[index])).join(" → ")
   if (scenario.kind === "change") return t("找零 ", "Change ") + `NT$${scenario.paid - scenario.price} · ` + record.values.flatMap((count, index) => count ? [`NT$${coins[index]} × ${count}`] : []).join(" + ")
-  return scenario.rows.map((row, i) => `${local(language, products[row.product])} × ${record.values[i]}`).join(" · ")
+  const quantities = scenario.rows.flatMap((row, i) => scenario.kind === "pick" && !row.target
+    ? [] : [`${local(language, products[row.product])} × ${record.values[i]}`]).join(" · ")
+  return scenario.kind === "stock" ? t(`從庫房補上 ${quantities}`, `Added from storage: ${quantities}`) : quantities
 }
 
 export function Portfolio({ state, update, onBack }: { state: State; update: (state: State) => void; onBack: () => void }) {
   const { language, records, selected, support: preferences } = state
   const [sentence, setSentence] = useState("")
   const [shareSentence, setShareSentence] = useState(false)
+  const [shareOutcome, setShareOutcome] = useState(false)
+  const [shareNext, setShareNext] = useState(false)
   const t = (zh: string, en: string) => local(language, [zh, en])
   const latest = taskIds.flatMap((task) => records.find((entry) => entry.task === task) ?? [])
   const included = latest.filter((entry) => selected.includes(entry.task))
@@ -26,6 +30,8 @@ export function Portfolio({ state, update, onBack }: { state: State; update: (st
       if (!event.persisted) return
       setSentence("")
       setShareSentence(false)
+      setShareOutcome(false)
+      setShareNext(false)
     }
     window.addEventListener("pageshow", clearOnRestore)
     return () => window.removeEventListener("pageshow", clearOnRestore)
@@ -41,11 +47,26 @@ export function Portfolio({ state, update, onBack }: { state: State; update: (st
           <legend>{t("練習紀錄", "Practice records")}</legend>
           {latest.length === 0 ? <div className="empty"><p>{t("完成一項練習後，這裡就會出現紀錄。", "Your first record will appear here after you complete a task.")}</p>
             <button type="button" className="secondary" onClick={onBack}>{t("去練習", "Go to practice")}<ArrowRight size={18}/></button></div>
-          : latest.map((entry) => <label className="check-row" key={entry.task}><input type="checkbox" checked={selected.includes(entry.task)} onChange={(e) => update({ ...state, selected: e.target.checked ? [...selected, entry.task] : selected.filter((id) => id !== entry.task) })}/>
+          : latest.map((entry) => <label className="check-row" key={entry.task}><input type="checkbox" checked={selected.includes(entry.task)} onChange={(event) => {
+            setShareOutcome(false)
+            setShareNext(false)
+            update({ ...state, selected: event.target.checked ? [...selected, entry.task] : selected.filter((id) => id !== entry.task) })
+          }}/>
             <span><strong>{local(language, tasks[entry.task].title)}</strong><small>{t(`最近一次：情境 ${entry.variant + 1}`, `Latest: Scenario ${entry.variant + 1}`)} · {format.format(new Date(entry.at))}</small>
+              {entry.outcome && <small>{outcomeLabel(language, entry.outcome)}</small>}
               <small>{t(`已練 ${countScenarios(records, entry.task)}／${variantCount} 種情境`, `${countScenarios(records, entry.task)} of ${variantCount} scenarios practiced`)}</small></span>
           </label>)}
-          {latest.length > 0 && <p className="field-note">{t("每個項目會帶入最近一次完成的紀錄。完成練習後可以換個情境再練。", "Each selected task includes its most recent completion. After finishing a task, you can try another scenario.")}</p>}
+          {latest.length > 0 && <>
+            <p className="field-note">{t("勾選想放進成果卡的紀錄。完成新的一題後，請重新選擇要分享的紀錄。", "Select records to include on your work card. After finishing a new scenario, choose again if you want to share that record.")}</p>
+            {included.some((entry) => entry.outcome) && <label className="check-row">
+              <input type="checkbox" checked={shareOutcome} onChange={(event) => setShareOutcome(event.target.checked)}/>
+              {t("分享挑戰完成方式", "Share how I completed the challenge")}
+            </label>}
+            {included.length > 0 && <label className="check-row">
+              <input type="checkbox" checked={shareNext} onChange={(event) => setShareNext(event.target.checked)}/>
+              {t("分享下一步練習", "Share my next practice step")}
+            </label>}
+          </>}
         </fieldset>
         <fieldset>
           <legend>{t("願意分享的工作支持偏好", "Work preferences to share")}</legend>
@@ -82,6 +103,11 @@ export function Portfolio({ state, update, onBack }: { state: State; update: (st
             <p>{local(language, tasks[entry.task].proof)}</p>
             <p className="proof-detail">{detail(entry, language)}</p>
             <small>{t(`情境 ${entry.variant + 1}`, `Scenario ${entry.variant + 1}`)} · {format.format(new Date(entry.at))}</small>
+            {shareOutcome && entry.outcome && <p>{outcomeLabel(language, entry.outcome)}</p>}
+            {shareNext && <p>{t(
+              `下一步：同一職務換做情境 ${worksheetVariant(entry.task, entry.variant, records) + 1}。`,
+              `Next step: Try Scenario ${worksheetVariant(entry.task, entry.variant, records) + 1} for the same task.`,
+            )}</p>}
           </li>)}</ul>}
           {hasPreferences && <section className="card-preferences"><h3>{t("這些方式能幫我工作", "What helps me at work")}</h3><ul>
             {support.flatMap((option, index) => preferences.includes(index) ? [<li key={index}>{local(language, option)}</li>] : [])}

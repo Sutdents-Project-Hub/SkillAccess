@@ -1,6 +1,6 @@
 import assert from "node:assert/strict"
 import test from "node:test"
-import { coinTotal, coins, countScenarios, formatExpiry, freshState, initialValues, limits, newAttempt, readState, saveAttempt, scenarioFor, taskIds, validate, variantCount, worksheetAnswer, worksheetVariant, type Attempt, type RecordItem, type Scenario } from "./practice.ts"
+import { challengeOutcome, coinTotal, coins, countScenarios, differences, formatExpiry, freshState, initialValues, limits, newAttempt, readState, recommendChallenge, rememberDifferences, saveAttempt, scenarioFor, startChallenge, taskIds, validate, variantCount, worksheetAnswer, worksheetVariant, type Attempt, type RecordItem, type Scenario } from "./practice.ts"
 
 function solve(scenario: Scenario): number[] {
   if (scenario.kind === "shelf") return [...scenario.labels].sort().map((label) => scenario.labels.indexOf(label))
@@ -177,4 +177,81 @@ test("bad data falls back to safe defaults and incomplete work never becomes a r
     records: [null, { task: "change", variant: 0, at: "2026-12-12", values: [0, 0, 0, 0, 0] }],
   }))
   assert.deepEqual(state, { ...freshState(), support: [2] })
+})
+
+test("replacing jam with unordered soda keeps the total but identifies both picking differences", () => {
+  const scenario = scenarioFor("pick", 0)
+  const packed = [2, 0, 1]
+  assert.equal(packed.reduce((sum, count) => sum + count, 0), 3)
+  assert.deepEqual(differences(scenario, packed), [
+    { kind: "missing", product: 1, index: 1, amount: 1 },
+    { kind: "wrong-item", product: 2, index: 2, amount: 1 },
+  ])
+  assert.deepEqual(differences(scenario, [2, 2, 0]), [{ kind: "extra", product: 1, index: 1, amount: 1 }])
+  assert.deepEqual(differences(scenario, [2, 1, 0]), [])
+})
+
+test("shelf, restocking, change, and dispatch return actionable differences for the check", () => {
+  assert.deepEqual(differences(scenarioFor("shelf", 0), [0, 1, 2]), [
+    { kind: "order", index: 0, actual: "08-21", expected: "08-05" },
+    { kind: "order", index: 1, actual: "08-05", expected: "08-13" },
+    { kind: "order", index: 2, actual: "08-13", expected: "08-21" },
+  ])
+  assert.deepEqual(differences(scenarioFor("stock", 0), [0, 4, 2]), [
+    { kind: "missing", index: 0, product: 0, amount: 1 },
+    { kind: "extra", index: 1, product: 1, amount: 1 },
+  ])
+  assert.deepEqual(differences(scenarioFor("change", 0), [0, 1, 0, 0, 0]), [{ kind: "change", index: 0, amount: 3 }])
+  assert.deepEqual(differences(scenarioFor("change", 0), [0, 1, 0, 1, 0]), [{ kind: "change", index: 0, amount: -2 }])
+  assert.deepEqual(differences(scenarioFor("check", 0), [1, 1, 2]), [
+    { kind: "missing", index: 0, product: 0, amount: 1 },
+    { kind: "wrong-item", index: 2, product: 2, amount: 2 },
+  ])
+})
+
+function completion(task: RecordItem["task"], variant: number): RecordItem {
+  return { task, variant, at: "2026-12-12", values: solve(scenarioFor(task, variant)) }
+}
+
+test("challenge prioritizes matching difference types and products among uncompleted scenarios", () => {
+  const attempt = newAttempt("pick", [])
+  const found = differences(scenarioFor("pick", 0), [2, 0, 1])
+  const focus = rememberDifferences(rememberDifferences([], found), found)
+  assert.deepEqual(focus, [{ kind: "missing", product: 1 }, { kind: "wrong-item", product: 2 }])
+  const records = [completion("pick", 0), completion("check", 11)]
+  assert.deepEqual(recommendChallenge({ ...attempt, focus }, records), { variant: 11, reason: "focus", kinds: ["missing", "wrong-item"] })
+  records.push(completion("pick", 11), completion("pick", 11))
+  const next = recommendChallenge({ ...attempt, focus }, records)
+  assert.notEqual(next.variant, 11)
+  assert.deepEqual(next.kinds, ["missing", "wrong-item"])
+  assert.equal(countScenarios(records, "pick"), 2)
+})
+
+test("challenge falls back to a new scenario without a match, and reviews another scenario when all are completed", () => {
+  const allButOne = Array.from({ length: variantCount - 1 }, (_, index) => completion("shelf", index === 0 ? 0 : index + 1))
+  const attempt: Attempt = { ...newAttempt("shelf", []), focus: [{ kind: "order" }] }
+  assert.deepEqual(recommendChallenge(attempt, []), { variant: 2, reason: "focus", kinds: ["order"] })
+  assert.deepEqual(recommendChallenge(attempt, allButOne), { variant: 1, reason: "new", kinds: [] })
+  assert.deepEqual(recommendChallenge(attempt, [...allButOne, completion("shelf", 1)]), { variant: 1, reason: "review", kinds: [] })
+})
+
+test("independent challenge starts with fresh values, and support and legacy status survive reopening", () => {
+  const attempt = startChallenge("pick", 11)
+  const empty = freshState()
+  assert.equal(attempt.step, 1)
+  assert.deepEqual(attempt.values, [0, 0, 0])
+  assert.equal(challengeOutcome(attempt), "first-check")
+  const assisted: Attempt = { ...attempt, challenge: "assisted", focus: [{ kind: "wrong-item", product: 2 }] }
+  const savedDraft = saveAttempt(empty, assisted)
+  assert.deepEqual(readState(JSON.stringify(savedDraft)), savedDraft)
+  assert.equal(challengeOutcome(readState(JSON.stringify(savedDraft)).drafts.pick!), "with-support")
+  const records = [
+    { ...completion("pick", 11), outcome: "with-support" },
+    { ...completion("pick", 10), outcome: "first-check" },
+    completion("pick", 0),
+  ]
+  const complete = { ...saveAttempt(empty, { ...assisted, values: records[0].values, step: 2 }), records }
+  assert.deepEqual(readState(JSON.stringify(complete)), complete)
+  assert.equal(challengeOutcome(newAttempt("pick", [])), undefined)
+  assert.equal(readState(JSON.stringify({ ...empty, records: [{ ...records[2], outcome: "unknown" }] })).records[0].outcome, undefined)
 })

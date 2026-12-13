@@ -8,7 +8,7 @@ import { Exercise } from "./exercise"
 import { TaskArt } from "./illustrations"
 import { Portfolio } from "./portfolio"
 import { Worksheet } from "./worksheet"
-import { freshState, local, newAttempt, readState, saveAttempt, storageKey, taskIds, tasks, worksheetVariant, type State, type TaskId } from "../lib/practice"
+import { challengeOutcome, freshState, local, newAttempt, readState, recommendChallenge, saveAttempt, startChallenge, storageKey, taskIds, tasks, worksheetVariant, type State, type TaskId } from "../lib/practice"
 
 type View = "home" | "practice" | "portfolio" | "worksheet"
 type FocusOrigin = { y: number; id: string }
@@ -32,6 +32,7 @@ export default function Home() {
   const shortLanguageName = t("EN", "中文")
   const completed = new Set(records.map((record) => record.task))
   const resume = attempt && attempt.step < 2 ? attempt.task : taskIds.find((id) => state.drafts[id])
+  const recommendation = attempt?.step === 2 ? recommendChallenge(attempt, records) : null
   const currentTask = resume ?? taskIds.find((id) => !completed.has(id)) ?? taskIds[0]
 
   useEffect(() => {
@@ -123,12 +124,17 @@ export default function Home() {
       }
     })
   }
-  function start(task: TaskId, restart = false, sourceId = "start-practice") {
+  function start(task: TaskId, sourceId = "start-practice") {
     if (view === "home") {
       homeOrigin.current = { y: window.scrollY, id: sourceId }
     }
-    const next = restart ? newAttempt(task, records) : state.drafts[task] ?? newAttempt(task, records)
+    const next = state.drafts[task] ?? newAttempt(task, records)
     save(saveAttempt(state, next))
+    go("practice")
+  }
+  function challenge() {
+    if (!attempt || !recommendation) return
+    save(saveAttempt(state, startChallenge(attempt.task, recommendation.variant)))
     go("practice")
   }
   function openWorksheet() {
@@ -148,9 +154,11 @@ export default function Home() {
   function complete() {
     if (!attempt || attempt.step !== 1) return
     stopSpeech()
+    const outcome = challengeOutcome(attempt)
     save({
       ...saveAttempt(state, { ...attempt, step: 2 }),
-      records: [{ task: attempt.task, variant: attempt.variant, values: attempt.values, at: new Date().toISOString() }, ...records],
+      records: [{ task: attempt.task, variant: attempt.variant, values: attempt.values, at: new Date().toISOString(), ...(outcome && { outcome }) }, ...records],
+      selected: state.selected.filter((task) => task !== attempt.task),
     })
   }
   function reset() {
@@ -204,7 +212,7 @@ export default function Home() {
           </div>
           <ol className="task-list">
             {taskIds.map((id) => <li key={id}>
-              <button type="button" disabled={!ready} id={`task-${id}`} className="task-control" onClick={() => start(id, false, `task-${id}`)}>
+              <button type="button" disabled={!ready} id={`task-${id}`} className="task-control" onClick={() => start(id, `task-${id}`)}>
                 <div className={`task-art art-${id}`}><TaskArt task={id}/></div>
                 <span className="task-copy"><strong>{local(language, tasks[id].title)}</strong><small>{local(language, tasks[id].intro)}</small>
                   {completed.has(id) && <span className="done"><Check size={14}/>{t("已完成", "Complete")}</span>}
@@ -217,7 +225,7 @@ export default function Home() {
       </>}
       {view === "practice" && attempt && <Exercise key={`${attempt.task}-${attempt.variant}`} attempt={attempt} language={language} simple={state.simple}
         onUpdate={(next) => { if (next.step !== attempt.step) stopSpeech(); save(saveAttempt(state, next)) }} onComplete={complete}
-        onBack={() => go("home", homeOrigin.current)} onReplay={() => start(attempt.task, true)} onPortfolio={() => go("portfolio")}
+        onBack={() => go("home", homeOrigin.current)} recommendation={recommendation} onChallenge={challenge} onPortfolio={() => go("portfolio")}
         onWorksheet={openPracticeWorksheet} renderSpeech={speechButton}/>}
       {view === "portfolio" && <Portfolio state={state} update={save} onBack={() => go("home", homeOrigin.current)}/>}
       {view === "worksheet" && <Worksheet language={language} initialTask={worksheet.task} initialVariant={worksheet.variant}

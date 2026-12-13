@@ -150,12 +150,48 @@ export function worksheetAnswer(scenario: Scenario): number[] | null {
   return scenario.rows.map((row) => row.target - (scenario.kind === "stock" ? row.initial : 0))
 }
 
-export function validate(scenario: Scenario, values: number[]): number[] {
+type QuantityDifference = "missing" | "extra" | "wrong-item"
+export type DifferenceFocus =
+  | { kind: QuantityDifference; product: number }
+  | { kind: "order" | "change" }
+
+export type Difference =
+  | { kind: QuantityDifference; index: number; product: number; amount: number }
+  | { kind: "order"; index: number; actual: string; expected: string }
+  | { kind: "change"; index: number; amount: number }
+
+export function differences(scenario: Scenario, values: number[]): Difference[] {
   if (scenario.kind === "shelf") {
-    return shelfOrder(scenario.labels).flatMap((label, index) => scenario.labels[values[index]] === scenario.labels[label] ? [] : [index])
+    return shelfOrder(scenario.labels).flatMap((label, index) => {
+      const actual = scenario.labels[values[index]]
+      const expected = scenario.labels[label]
+      return actual === expected ? [] : [{ kind: "order", index, actual, expected }]
+    })
   }
-  if (scenario.kind === "change") return coinTotal(values) === scenario.paid - scenario.price ? [] : [0]
-  return scenario.rows.flatMap((row, index) => values[index] + (scenario.kind === "stock" ? row.initial : 0) === row.target ? [] : [index])
+  if (scenario.kind === "change") {
+    const amount = scenario.paid - scenario.price - coinTotal(values)
+    return amount === 0 ? [] : [{ kind: "change", index: 0, amount }]
+  }
+  return scenario.rows.flatMap((row, index) => {
+    const amount = row.target - values[index] - (scenario.kind === "stock" ? row.initial : 0)
+    if (amount === 0) return []
+    const kind = amount > 0 ? "missing" : row.target === 0 ? "wrong-item" : "extra"
+    return [{ kind, index, product: row.product, amount: Math.abs(amount) }]
+  })
+}
+
+export function validate(scenario: Scenario, values: number[]): number[] {
+  return differences(scenario, values).map(({ index }) => index)
+}
+
+export function rememberDifferences(previous: DifferenceFocus[], found: Difference[]): DifferenceFocus[] {
+  const focus = [...previous]
+  for (const item of found) {
+    const product = "product" in item ? item.product : undefined
+    if (focus.some((entry) => entry.kind === item.kind && ("product" in entry ? entry.product : undefined) === product)) continue
+    focus.push("product" in item ? { kind: item.kind, product: item.product } : { kind: item.kind })
+  }
+  return focus
 }
 
 export function limits(scenario: Scenario) {
@@ -164,8 +200,24 @@ export function limits(scenario: Scenario) {
   return scenario.rows.map(() => 9)
 }
 
-export type Attempt = { task: TaskId; variant: number; step: 0 | 1 | 2; values: number[] }
-export type RecordItem = { task: TaskId; variant: number; at: string; values: number[] }
+type Outcome = "first-check" | "with-support"
+export type Attempt = {
+  task: TaskId; variant: number; step: 0 | 1 | 2; values: number[]
+  challenge?: "unassisted" | "assisted"
+  focus?: DifferenceFocus[]
+}
+export type RecordItem = { task: TaskId; variant: number; at: string; values: number[]; outcome?: Outcome }
+
+export function challengeOutcome(attempt: Attempt): Outcome | undefined {
+  if (attempt.challenge === "unassisted") return "first-check"
+  if (attempt.challenge === "assisted") return "with-support"
+}
+
+export function outcomeLabel(language: Language, outcome: Outcome) {
+  return local(language, outcome === "first-check"
+    ? ["獨立挑戰首次核對通過", "Independent challenge passed on the first check"]
+    : ["使用提示或核對回饋後通過挑戰", "Challenge passed with a hint or check feedback"])
+}
 
 export function countScenarios(records: RecordItem[], task: TaskId) {
   return new Set(records.filter((record) => record.task === task).map((record) => record.variant)).size
@@ -178,6 +230,53 @@ export function worksheetVariant(task: TaskId, current: number, records: RecordI
     if (!practiced.has(candidate)) return candidate
   }
   return (current + 1) % variantCount
+}
+
+export type Recommendation = { variant: number; reason: "focus" | "new" | "review"; kinds: DifferenceFocus["kind"][] }
+
+function practicesQuantity(scenario: Extract<Scenario, { rows: Quantity[] }>, row: Quantity, kind: QuantityDifference) {
+  if (kind === "wrong-item") return row.target === 0
+  if (scenario.kind === "check") return kind === "missing" ? row.initial < row.target : row.initial > row.target && row.target > 0
+  if (kind === "missing") return row.target > row.initial
+  return row.target > 0 && row.target - row.initial < 9
+}
+
+export function recommendChallenge(attempt: Attempt, records: RecordItem[]): Recommendation {
+  const { task, variant, focus = [] } = attempt
+  const practiced = new Set(records.filter((record) => record.task === task).map((record) => record.variant))
+  const open = Array.from({ length: variantCount - 1 }, (_, offset) => (variant + offset + 1) % variantCount)
+    .filter((candidate) => !practiced.has(candidate))
+  if (!open.length) return { variant: (variant + 1) % variantCount, reason: "review", kinds: [] }
+  const current = scenarioFor(task, variant)
+  let best: Recommendation = { variant: open[0], reason: "new", kinds: [] }
+  let bestKinds = 0
+  let bestProducts = 0
+  for (const candidate of open) {
+    const next = scenarioFor(task, candidate)
+    const kinds = new Set<DifferenceFocus["kind"]>()
+    const matchingProducts = new Set<number>()
+    for (const entry of focus) {
+      if (entry.kind === "order" && next.kind === "shelf" && current.kind === "shelf") {
+        if (shelfOrder(next.labels).some((item, index) => item !== shelfOrder(current.labels)[index])) kinds.add(entry.kind)
+      } else if (entry.kind === "change" && next.kind === "change") {
+        kinds.add(entry.kind)
+      } else if ("product" in entry && "rows" in next) {
+        const rows = next.rows.filter((row) => practicesQuantity(next, row, entry.kind))
+        if (rows.length) kinds.add(entry.kind)
+        if (rows.some((row) => row.product === entry.product)) matchingProducts.add(entry.product)
+      }
+    }
+    if (kinds.size > bestKinds || (kinds.size === bestKinds && matchingProducts.size > bestProducts)) {
+      best = { variant: candidate, reason: "focus", kinds: [...kinds] }
+      bestKinds = kinds.size
+      bestProducts = matchingProducts.size
+    }
+  }
+  return best
+}
+
+export function startChallenge(task: TaskId, variant: number): Attempt {
+  return { task, variant, step: 1, values: initialValues(scenarioFor(task, variant)), challenge: "unassisted" }
 }
 
 export type State = {
@@ -212,6 +311,30 @@ function parsedWork(value: unknown) {
   return { task, variant, values }
 }
 
+function readAttemptDetails(entry: Attempt | null | undefined): Pick<Attempt, "challenge" | "focus"> {
+  const details: Pick<Attempt, "challenge" | "focus"> = {}
+  if (entry?.challenge === "unassisted" || entry?.challenge === "assisted") details.challenge = entry.challenge
+  if (Array.isArray(entry?.focus)) {
+    const allowed = entry.focus.filter((item) => {
+      if (!item || typeof item !== "object") return false
+      if (entry.task === "shelf") return item.kind === "order"
+      if (entry.task === "change") return item.kind === "change"
+      return (item.kind === "missing" || item.kind === "extra" || item.kind === "wrong-item") &&
+        Number.isInteger(item.product) && item.product >= 0 && item.product < products.length
+    })
+    const focus = [...new Map(allowed.map((item): [string, DifferenceFocus] => {
+      return "product" in item
+        ? [`${item.kind}-${item.product}`, { kind: item.kind, product: item.product }]
+        : [item.kind, { kind: item.kind }]
+    })).values()]
+    if (focus.length) {
+      details.focus = focus
+      if (details.challenge) details.challenge = "assisted"
+    }
+  }
+  return details
+}
+
 export function saveAttempt(state: State, attempt: Attempt): State {
   const drafts = { ...state.drafts }
   if (attempt.step === 2) delete drafts[attempt.task]
@@ -230,15 +353,16 @@ export function readState(raw: string | null): State {
     const records = Array.isArray(saved.records) ? saved.records.flatMap((entry): RecordItem[] => {
       const proof = parsedWork(entry)
       if (!proof || typeof entry.at !== "string" || !Number.isFinite(Date.parse(entry.at)) || validate(scenarioFor(proof.task, proof.variant), proof.values).length) return []
-      return [{ ...proof, at: entry.at }]
+      const outcome = entry.outcome === "first-check" || entry.outcome === "with-support" ? entry.outcome : undefined
+      return [{ ...proof, at: entry.at, ...(outcome && { outcome }) }]
     }) : []
     const attempt = work && (step === 0 || step === 1 || (step === 2 && records.some((r) => r.task === work.task && r.variant === work.variant && r.values.every((v, i) => v === work.values[i]))))
-      ? { ...work, step } : null
+      ? { ...work, step, ...readAttemptDetails(saved.attempt) } : null
     const drafts: State["drafts"] = {}
     for (const id of taskIds) {
       const entry = saved.drafts?.[id]
       const draft = parsedWork(entry)
-      if (draft && draft.task === id && (entry?.step === 0 || entry?.step === 1)) drafts[id] = { ...draft, step: entry.step }
+      if (draft && draft.task === id && (entry?.step === 0 || entry?.step === 1)) drafts[id] = { ...draft, step: entry.step, ...readAttemptDetails(entry) }
     }
     if (attempt && attempt.step < 2) drafts[attempt.task] = attempt
     return {
