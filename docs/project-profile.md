@@ -7,6 +7,7 @@
 - Project slug：`skillaccess`
 - Local Docker Compose project：`skillaccess`
 - Stage：`competition`
+- 競賽狀態：已完成 NFTE WSI 2026–2027 報名，入圍及成績資訊未提供。
 - Product type：`web`
 - Bootstrap mode：`scaffold`
 - Deployment：`none`
