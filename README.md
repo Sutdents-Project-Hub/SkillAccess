@@ -6,7 +6,7 @@
 
 ## 專案簡介
 
-讓青年依偏好練習零售職務，整理可自行分享的工作成果。
+讓準備第一次到門市實習的青年練習揀貨、上架、補貨、找零和核對訂單。學員可依需要調整字級、對比與語音提示，也能自己決定要分享哪些成果和工作支持偏好。
 
 本季對應 NFTE Fifth Third Bank Skills for Success Challenge。見[評分表、研究依據及送件清單](docs/competition.md)。
 
@@ -85,11 +85,7 @@ pnpm dev
 
 ## Git 與版本控制
 
-- Repository 名稱：`SkillAccess`
-- 全新專案由初始化器建立本機 `main` branch，並在安全掃描後以 `chore(init): 初始化學生專案結構` 提交本次初始化產物。
-- 既有 Git repository 保留原 branch 與歷史，不自動 commit。
-- 初始化不設定 `user.name`／`user.email`，不建立 remote，也不 push；後續 Git 操作遵守 [AGENTS.md](AGENTS.md)。
-- 後續操作先以 `git remote -v` 判斷本機或遠端模式；只要求 commit 時維持目前分支，獲准合併並驗證 `main` 後才安全關閉已完整合併的任務 branch。
+公開版本位於 [SkillAccess](https://github.com/Sutdents-Project-Hub/SkillAccess) 的 `main` 分支。請勿提交報名資料、個人練習紀錄或同意書。版本管理規則見 [AGENTS.md](AGENTS.md)。
 
 ## 文件索引
 
