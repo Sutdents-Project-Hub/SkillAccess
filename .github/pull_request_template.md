@@ -1,20 +1,20 @@
-<!-- PR title：<type>(<scope>): <繁體中文描述>；type／scope 維持英文，描述使用繁體中文。 -->
+<!-- Use an English type and scope with a Traditional Chinese description. Write the PR body in Traditional Chinese. -->
 
-## 目的
+## Purpose
 
-說明這次變更要解決的問題與可觀察結果。
+Describe the problem and the observable outcome.
 
-## 變更範圍
+## Scope
 
-- 
+List affected components and behavior.
 
-## 驗證
+## Verification
 
-- [ ] 已列出實際執行的 lint、typecheck、test、build 或人工驗收
-- [ ] README、元件 README、`docs/` 與環境變數範例已同步或不需更新
-- [ ] 未包含秘密、`.env`、憑證、個資、內部／合約／商業文件
+- [ ] List the lint, type checks, tests, builds or manual checks actually performed.
+- [ ] Update the root and component READMEs, documentation and environment examples where applicable.
+- [ ] Exclude secrets, private configuration, credentials, personal data and internal, contractual or commercial documents.
 
-## 風險與部署
+## Risks and deployment
 
-- 資料、權限、相容性、遷移、部署與回滾影響：
-- 尚未驗證或需要人工確認：
+- Data, permissions, compatibility, migrations, deployment and rollback
+- Outstanding checks or decisions

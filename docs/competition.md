@@ -1,120 +1,120 @@
-# SkillAccess｜NFTE 競賽研究與展示
+# SkillAccess | NFTE Competition Research and Demo
 
-本案已完成 2026–2027 NFTE World Series of Innovation（WSI）Impact League 報名。現有資料未提供入圍、評審成績或真人試辦結果。研究、展示流程與當季規則整理如下，規則查核日期為 2026 年 12 月 13 日。
+SkillAccess completed registration for the 2026–2027 NFTE World Series of Innovation (WSI) Impact League. The available records include no advancement decisions, judging results, or pilot results from participants. The season rules below were checked on December 13, 2026.
 
-**先讀兩頁摘要**　[列印 PDF](brief.pdf) · [手機閱讀](brief.html)　｜　第一頁看需求與做法，第二頁看試辦規劃、成本估算及學生自測。
+The two-page brief covers the need and proposed approach on page 1 and the pilot plan, estimated costs, and student self-check on page 2. [Print the PDF](brief.pdf) · [Download the HTML file for offline reading](brief.html)
 
-## 選題與使用情境
+## Challenge and Use Case
 
-選 [Fifth Third Bank Skills for Success Challenge](https://innovation.nfte.com/impact-challenges/fifth-third-skills-for-success-challenge/)，對應 SDG 4 優質教育。當季題目要求教會青年具體產業技能，並提示團隊思考實作、交通、網路、社區據點和學習成果。可延伸說明[聯合國目標 4.4](https://sdgs.un.org/goals/goal4)的就業與職業技能。4.4 是本案採用的子目標，官方題頁指定到 SDG 4。
+SkillAccess entered the Fifth Third Bank Skills for Success Challenge, which aligns with Sustainable Development Goal 4, Quality Education. The challenge asks teams to teach young people concrete industry skills and consider hands-on practice, transportation, internet access, community locations, and learning outcomes. The project applies the employment and vocational skills focus of UN Target 4.4. The official challenge designates SDG 4 as a whole. [Official challenge](https://innovation.nfte.com/impact-challenges/fifth-third-skills-for-success-challenge/) · [UN Goal 4 and Target 4.4](https://sdgs.un.org/goals/goal4)
 
-**設計情境**　一位即將第一次到門市實習的青年，遇到口頭指令太快、沒有練習場所或不敢一直請人重講的情況。可以在螢幕上一步步核對，再把另一張訂單帶到桌面實作。最後由本人決定願意給帶教者看哪些成果、希望怎樣收到指令。
+**Design scenario.** A young person is about to start their first retail internship. Spoken directions may come too fast, they may lack a place to practice, or they may hesitate to ask someone to repeat instructions. They can check their work step by step on screen and then use a different order to practice at a table. They decide which results to show a trainer and how they would like to receive instructions.
 
-優先服務臺灣 15–24 歲、準備首次接觸零售現場且偏好分步提示的青年，包含有認知或學習支持需求的人。這是設計範圍，不要求提供診斷。學生是使用者，老師或同儕可協助備料，學校或職涯中心是可能的支持者，尚無合作承諾。
+The project prioritizes young people ages 15–24 in Taiwan who are preparing for their first retail experience and prefer step-by-step prompts, including those who need cognitive or learning support. Participation requires no diagnosis. Students are the intended users. Teachers or peers can help prepare materials, and schools or career centers could provide support. No partners have committed.
 
-## 如何讓新手在交貨前自己發現錯誤
+## How Beginners Can Catch Errors Before Handing Over an Order
 
-[心路基金會的門市就業紀錄](https://www.syinlu.org.tw/story/magazine_articles_detail/291)描述一位補貨新手嘗試一次處理多款乳品，反覆堆疊反而拖慢動作。就服員觀察過程，示範每次處理同款商品。這是臺灣的個別案例，不能證明所有人會揀錯，也沒有測試本產品。它提醒設計者，單看結果的件數和速度，可能看不到需要拆開教的動作。
+The Syin-Lu Social Welfare Foundation described a new stocker who tried to handle several kinds of dairy products at once. Repeatedly stacking them slowed the work. A job coach watched and demonstrated how to handle one product at a time. This is a single case from Taiwan, with no test of SkillAccess or evidence about how often beginners pick the wrong items. It illustrates how counts and speed alone can miss actions that need to be taught separately. [Syin-Lu retail employment case](https://www.syinlu.org.tw/story/magazine_articles_detail/291)
 
-| 同一個交貨決定 | 學員能看見什麼 | 這一步的限制 |
+| Step | What the learner can see or do | Evidence and limits |
 |---|---|---|
-| 螢幕找錯 | 揀貨 1 放兩瓶燕麥奶、一瓶檸檬汽水。總件數對，核對才指出漏了草莓果醬、拿了訂單外的汽水 | 只驗輸入，不能看見學員如何辨識實物 |
-| 換題再核對 | 改對後，若紀錄只有第 1 題，這組錯誤優先帶到第 12 題。果醬及汽水又出現，但果醬改成三件，還要七件蜂蜜。開提示仍可完成 | 不開提示且首次核對通過是操作紀錄，未排除他人協助。舊紀錄沒有這項證據 |
-| 紙本換單 | 另選第 3 題，折起答案。學員自己從空盒挑三件，帶教者能看見他拿起又放回哪些商品 | 不把紙本操作計入線上成果。教師可改用真包裝觀察標籤是否易讀 |
-| 向帶教者開口 | 本人選擇是否分享任務成果、挑戰完成方式、下一步練習或一項工作偏好 | 沒有分數排名、職能認證或自動傳送 |
+| Spot the error on screen | In Pick an order scenario 1, add two oat milks and one lemon soda. The total matches. Checking each line reveals the missing strawberry jam and the soda that was never on the order. | The check evaluates inputs. It cannot show how the learner recognizes physical products. |
+| Try a different order | After the learner corrects the order, if scenario 1 is their only completed scenario for this task, the app prioritizes scenario 12 for practice with those errors. Jam and soda appear again, but this order calls for three jars of jam and seven jars of honey. The learner can still finish after opening a hint. | A first-check pass without an opened hint is an activity record. Help from someone else remains possible. Older records lack this evidence. |
+| Switch to a paper order | Choose scenario 3 and fold the answer out of sight. The learner picks three items from empty packages. A trainer can see which items they pick up and put back. | Paper practice adds no online result. Teachers can use real packaging to observe whether learners can read the labels. |
+| Talk to the trainer | The learner decides whether to share a result, how they completed a challenge, their next step, or a workplace support preference. | There are no rankings, credentials, or automatic transmissions. |
 
-**可重現的反例。** 在 [選題與核對規則](../web/lib/practice.ts) 對五類各 12 題逐一以當題為唯一已練題，60 個起點皆換到不同題號。當同一職務已全數做過，下一張是複習，不再當成未練題。若要檢查技能能否轉移，保留至少一張未看過的實物單，將老師提示和學員自主更正分欄記錄。已經看過全題庫的學員應另用新編單。
+**Reproducible boundary check.** Across all 60 starting scenarios (five tasks with 12 each), treating the current scenario as the only completed one returned a different scenario number. Once a learner has completed all scenarios for the task, the next one is for review and has already been practiced. To check whether the skill transfers, reserve at least one unfamiliar order using physical products and log teacher prompts separately from the learner's own corrections. Write a fresh order for anyone who has seen the entire bank. [Scenario selection and checking logic](../web/lib/practice.ts)
 
-## 這次要驗證的關鍵差異
+## What the Pilot Would Test
 
-### 為何要換商品，不能只把清單重新排序？
+### Why change the items in the order?
 
-[全聯 2024 年永續報告，PDF 第 18 頁](https://www.pxmart.com.tw/Api/Images/uploads/2024_ESG_f1c8184348.pdf#page=18)記載「小時達」從門市揀貨、出貨。店員如果照前一張單拿貨，總數即使答對，顧客仍可能少收到一件，同事也得拆袋重查。**首次實習前缺少換單練習**是待驗證的根因。若新手常有換單機會，應改查是否難在辨識包裝或找貨架，這兩項現版都教不到。
+PX Mart's 2024 Sustainability Report describes store teams picking and dispatching orders for its one-hour delivery service. If an employee packs items from the previous order, the total can still match while the customer misses an item and a colleague has to unpack the bag and check it again. **Limited practice with changing orders before a first internship** is a possible cause that still needs testing. If beginners already practice with different orders often, investigate whether packaging recognition or finding the right shelf poses the difficulty. The current version teaches neither skill. [PX Mart 2024 Sustainability Report, PDF page 18](https://www.pxmart.com.tw/Api/Images/uploads/2024_ESG_f1c8184348.pdf#page=18)
 
-[Gil 等人，2019，頁 650–652](https://pmc.ncbi.nlm.nih.gov/articles/PMC6743521/)在超市教三名青年按單購物，只有一人進入換單階段。這名參與者在清單調序與替換商品兩階段的基線，平均獨立完成步驟分別為 84.6% 和 69.9%。購物與受僱揀貨有別，樣本也極小。這裡採用的是區分「改順序」與「改商品」的測法，沒有沿用研究成效。
+Gil et al. taught three young people to shop from a list in a supermarket. One participant reached the phase with changed lists. At baseline, that participant completed an average of 84.6% of steps independently when the list was reordered and 69.9% when the products changed. The sample was very small, and grocery shopping differs from picking orders as an employee. The study informs the choice to test reordering and product substitutions separately. Its outcomes do not establish what SkillAccess can achieve. [Gil et al. (2019), pp. 650–652](https://pmc.ncbi.nlm.nih.gov/articles/PMC6743521/)
 
-**怎麼抓到看似正確的錯單？** 從 [scenarioFor 和 worksheetAnswer](../web/lib/practice.ts) 讀取揀貨第 1 與 3 題。兩題總數均為三件。第 1 題的燕麥奶兩件、草莓果醬一件，換到第 3 題成了蜂蜜兩件、燕麥奶一件，檸檬汽水不要拿。兩張單都能通過只點總件數的檢查，逐項看才能發現拿錯。商品上架第 1、2 題的日期不同，正確排列卻相同，第 3 題才變化。這是保留舊紀錄的代價，測能力時要挑有辨識力的題組。
+**An incorrect order with the right total.** Read Pick an order scenarios 1 and 3 using `scenarioFor` and `worksheetAnswer`. Both require three items. Scenario 1 calls for two oat milks and one strawberry jam. Scenario 3 calls for two honeys and one oat milk, with no lemon soda. Both correct baskets pass a total-count check, and a basket copied from the previous order passes that check too. Compare each line to catch the error. In Arrange a shelf, scenarios 1 and 2 use different dates but have the same correct order. Scenario 3 changes the order. Preserving compatibility with old records means some comparisons are less informative, so choose a pair that tests the intended skill. [Scenario and worksheet logic](../web/lib/practice.ts)
 
-**試辦規劃。** 擬將 24 人分兩組，用第 2 題示範，再讓半數先做第 1 題後做第 3 題，另一半反過來。每輪清籃，不提前揭答。記錄兩次皆對、首對次錯、首錯次對、兩次都錯四格，未完成另列。若首對次錯集中在拿了訂單上數量為零的商品，下一版先改「這一列要不要拿」提示再測。預設門檻只決定是否再試，不代表有效性。
+**Pilot design.** Divide 24 participants into two groups. Demonstrate with scenario 2. One group completes scenario 1 and then 3, while the other completes them in reverse. Empty the baskets after each round and keep the answers hidden until both rounds are over. Record four outcomes (both correct, only the first correct, only the second correct, or neither correct) and list incomplete attempts separately. If first-correct/second-incorrect results cluster around picking items with a required quantity of zero, revise the prompt about whether to pick an item before running the next test. The threshold below guides whether to run another pilot. It does not establish effectiveness.
 
-## 評審如何閱讀提案
+## How Judges Read the Proposal
 
-依 [Impact League 官方評分表](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf)、[參賽指南第 7–10 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Competitor_Guide_ENG_2026.pdf#page=7)及[離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)，七項各評 1 至 5 分。第 III 部分的一題同時提供創意、差異及可行性的主要證據，合計 **50%**。名稱與挑戰對齊也會跨欄位檢查。
+Judges score seven criteria on a 1–5 scale. One question in Section III provides most of the evidence for creativity, differentiation, and feasibility, together worth **50%**. Judges also consider the entry's name and its alignment with the challenge across sections. [Official Impact League rubric](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf) · [Competitor guide, pp. 7–10](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Competitor_Guide_ENG_2026.pdf#page=7) · [Offline entry form](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
 
-| 評分項目 | 評審讀哪裡、看什麼 | 能展示的證據 | 還需補強 |
+| Criterion | Where and what judges look for | Evidence to demonstrate | What still needs work |
 |---|---|---|---|
-| 創意構想 25% | III 前段，是否有獨到且合適的解法 | 從訂單操作、錯誤提示到換題桌面實作，再由本人挑選成果與支持偏好 | 用一次具體錯誤說明學習過程。解釋為何需要從螢幕走向實物 |
-| 同理與定義 20% | II，特定對象、根因及後果 | 把「沒有經驗」拆成讀懂指令、依序執行、發現差異、向人表達需要 | 尚無學生、老師或店長訪談。哪些提示有幫助、哪些造成負擔仍未知 |
-| 行銷與競爭優勢 15% | I 名稱及 III 結尾，辨識度與替代方案 | Skill 是可觀察的操作，Access 是可自行調整的學習入口。帶一張成果卡與另一題紙本單即可解釋 | 需觀察核對才顯示差異能否減少對帶教者的依賴 |
-| 創新與可行性 10% | III，如何執行與取得資源 | 五項任務各 12 個情境，共用題目及核對規則。用教室物品或紙筆可離線練習 | 須事前印好，讀屏、裁切與實體印刷仍待驗證。純紙本沒有自動核對 |
-| 題意與 SDG 10% | I、III，能否教會產業技能 | 說明學員怎麼依訂單選貨、修正數量、按效期排序或找零 | 動作練習只涵蓋部分零售技能，不能推論錄取、留任或工作效率 |
-| 執行與永續 10% | IV，誰負擔資源、如何維持 | 建議學校或教育體系，用現有電腦與印表機，每學期由職涯中心核對情境 | 維護人、材料費及場地尚未確認。學校無法承接時可先小規模共用一套教材 |
-| 反思與影響 10% | V，具體學到什麼及下一個問題 | 學生可實際比較自己在兩種媒介的操作、檢查折線和提示是否清楚 | 須由學生根據親身過程作答。可以追問換題後能否找出漏件，不能把完成次數描述為能力提升 |
+| Creative concept (25%) | Early in III, a distinctive solution that fits the problem | The learner packs an order, gets itemized feedback, tries a different order at a table, and then chooses which results and support preferences to share. | Walk through one specific mistake to show the learning process. Explain why the learner moves from screen practice to physical items. |
+| Empathy and definition (20%) | II, who faces the problem, its cause, and its consequences | Break down “lack of experience” into understanding instructions, following steps, spotting differences, and expressing support needs. | Students, teachers, and store managers have yet to be interviewed. Which prompts help and which add difficulty remains unknown. |
+| Marketing and competitive advantage (15%) | The name in I and the end of III, recognizability and alternatives | “Skill” refers to an observable task. “Access” refers to a learning experience the learner can adjust. Use a work card and a worksheet for a different scenario to explain the approach. | Observe whether feedback that appears after a check reduces reliance on a trainer. |
+| Innovation and feasibility (10%) | III, how the team would run the project and get resources | Five tasks have 12 scenarios each and share the same scenario and answer rules across formats. Learners can practice offline with classroom items or paper and a pen. | Worksheets must be prepared in advance. Screen readers, trimming, and physical printing remain untested. Paper practice has no automatic checking. |
+| Challenge and SDG alignment (10%) | I and III, whether the approach teaches industry skills | Explain how a learner picks items from an order, corrects quantities, sorts by expiration date, or makes change. | These exercises cover only part of retail work. They provide no basis for claims about hiring, retention, or productivity. |
+| Implementation and sustainability (10%) | IV, who would provide resources and keep the project going | A school or education system could provide existing computers and printers. A career center could check the scenarios each semester. | Maintenance staff, material costs, and a venue remain unconfirmed. If a school cannot take it on, start by sharing one set of materials on a small scale. |
+| Reflection and impact (10%) | V, what the student actually learned and what they want to explore next | Students can compare their own actions across screen and paper and check whether the fold line and prompts are clear. | Students should answer from their own experience. Ask whether they can spot a missing item in a new order. Completion counts alone say nothing about skill gains. |
 
-## 哪些資料支持這個方向
+## Evidence That Informs the Design
 
-| 來源 | 可說明的事 | 使用界線 |
+| Source | What it supports | Limits |
 |---|---|---|
-| [勞動部 113 年青年勞工就業調查](https://www.mol.gov.tw/1607/1632/1640/79694/post) | 2024 年 10–11 月調查臺灣 15–29 歲受僱青年，有效樣本 4,091 份。非學生青年勞工中 46.4% 初次尋職遇到困難。在遇到困難者中，46% 提到經歷不足 | 兩個百分比的分母不同。調查不涵蓋所有在學或未就業青年，沒有問到這款工具 |
-| [勞動部 113 年身心障礙者勞動狀況調查](https://www.mol.gov.tw/1607/1632/1640/77810/post) | 調查總有效樣本 14,173 份。2024 年 5 月身心障礙就業者中，14.9% 從事批發及零售業，支持選擇此行業作為教材起點 | 行業合計含批發、涵蓋多個年齡層，不代表身障青年中的門市職缺比例 |
-| [O*NET 庫存與訂單人員](https://www.onetonline.org/link/summary/53-7065.00)、[收銀員](https://www.onetonline.org/link/summary/41-2011.00) | 讀單、配貨、盤點與找零有相應的職務活動。可拿訂單和實際擺放結果逐項比對 | 美國職務資料，未驗證臺灣特定店家的流程。效期排序及錢箱是教學設定 |
-| [W3C 認知與學習可及性指引](https://www.w3.org/TR/coga-usable/) | 用簡明文字、分步指引、可修正錯誤設計操作。保留大字、高對比及裝置支援時的朗讀 | 指引和自動掃描不能取代真人無障礙測試或正式符合性評估 |
+| [Taiwan Ministry of Labor, 2024 Youth Employment Survey](https://www.mol.gov.tw/1607/1632/1640/79694/post) | Surveyed employed young people ages 15–29 in Taiwan in October–November 2024, with 4,091 valid responses. Among nonstudent youth workers, 46.4% reported difficulties looking for their first job. Of those who reported difficulties, 46% cited insufficient experience. | The two percentages use different denominators. The survey does not cover all students or unemployed young people and did not ask about this tool. |
+| [Taiwan Ministry of Labor, 2024 Labor Survey of People with Disabilities](https://www.mol.gov.tw/1607/1632/1640/77810/post) | The survey had 14,173 valid responses. In May 2024, 14.9% of employed people with disabilities worked in wholesale or retail. This supports using the sector as a starting point for the practice materials. | The industry figure includes wholesale and multiple age groups. It does not estimate the share of retail store openings for young people with disabilities. |
+| [O*NET Stockers and Order Fillers](https://www.onetonline.org/link/summary/53-7065.00) and [Cashiers](https://www.onetonline.org/link/summary/41-2011.00) | Occupational activities include reading orders, filling orders, counting stock, and making change. A learner's items can be checked against the order line by line. | The descriptions cover U.S. occupations. They do not verify procedures at particular Taiwanese stores. Sorting by expiration date and the till inventory are instructional setups. |
+| [W3C guidance on cognitive and learning accessibility](https://www.w3.org/TR/coga-usable/) | Use clear language, step-by-step instructions, and opportunities to correct mistakes. Offer larger text, high contrast, and read-aloud where the device supports it. | Guidance and automated scans cannot replace accessibility testing with participants or a formal conformance evaluation. |
 
-## 對照已有選擇
+## Existing Options
 
-- [臺中科大智慧物流場域，第 8 頁](https://bm.nutc.edu.tw/var/file/84/1084/img/2399/177647046.pdf#page=8)可比較表單揀貨與電子燈號引導，適合練習真實設備。若借不到場地，SkillAccess 用一份螢幕練習和一張新單教讀單與點件，無法代替設備操作。
-- [NRF Foundation RISE Up](https://nrffoundation.org/rise-up/credentials/retail-industry-fundamentals) 提供結構化零售訓練與證書途徑。SkillAccess 聚焦進入正式訓練前可重複操作的小任務，成果卡只說明本站已完成的練習。
-- 店員帶教能處理人際互動與臨場例外，但要安排場所與人力。本案讓學生先練習能用物品重現的步驟。若已能進店實習，應由現場人員補充實際規則。
-- 一般紙本習題能離線使用。螢幕版可當下指出要再核對的品項，紙本版可換一張新訂單，在桌上重新做一遍。離線結果不寫回履歷。
-- [NFTE 2025–26 成績](https://innovation.nfte.com/nfte-announces-2025-2026-world-series-of-innovation-impact-league-winners/)中，前一季 Comerica 組第一名為 Wobble Academy。可參考[影片索引](https://innovation.nfte.com/results/)觀察如何呈現學員動作，主辦未公開可據以估算本案得獎率的分項分數。
+- National Taichung University of Science and Technology's smart logistics facility can compare form-based picking with electronic pick-to-light guidance and gives learners access to equipment. If a facility is unavailable, SkillAccess can teach order reading and item counting with a screen exercise and a fresh paper order. Equipment practice still requires the actual equipment. [Smart logistics facility, p. 8](https://bm.nutc.edu.tw/var/file/84/1084/img/2399/177647046.pdf#page=8)
+- NRF Foundation RISE Up offers structured retail training and a credential pathway. SkillAccess focuses on small, repeatable tasks before formal training. The work card describes practice completed in the app. [NRF Foundation RISE Up](https://nrffoundation.org/rise-up/credentials/retail-industry-fundamentals)
+- On-the-job trainers can cover interpersonal situations and exceptions, with a venue and staff available. Learners can start by practicing steps they can reproduce with physical items. If an internship is already available, store staff should explain the actual procedures.
+- Conventional worksheets work offline. Screen feedback points to the items learners need to recheck immediately, and a new paper order lets them repeat the process with objects at a table. Offline work does not appear in the portfolio.
+- Wobble Academy placed first in the prior season's Comerica challenge. The video index offers examples of how teams show learners taking action. NFTE did not publish criterion-level scores that could be used to estimate this project's chances of winning. [NFTE 2025–26 results](https://innovation.nfte.com/nfte-announces-2025-2026-world-series-of-innovation-impact-league-winners/) · [Video index](https://innovation.nfte.com/results/)
 
-## 展示與查核
+## Demo and Checks
 
-1. 以空白測試瀏覽器開啟「按單揀貨」情境一。訂單要燕麥奶兩件、草莓果醬一件、檸檬汽水零件。把果醬換成汽水，先核對再修正。記下完成頁的推薦理由。若要測獨立挑戰，從這裡分支，先試第 12 題；若要展示相同件數的紙單，留在第 1 題完成頁繼續以下步驟。
-2. 在完成頁按「換一題做紙本實作」。空白紀錄會帶入第 2 題，另用下拉選單指定第 3 題，與第 1 題比較。兩單都是三件，但正確商品不同。先反摺答案，把第 1 題的籃子原樣交一次，再逐項修正。紙本不寫入線上成績。
-3. 返回完成頁，在「我的成果」勾選紀錄，試填「先讓我看完訂單」。勾選分享，再修改一句，確認新版文字需重新授權才出現在預覽與列印。離開成果頁即清掉自填內容。
-4. 想展示不同解法時換成找零情境一。付 50 元、售價 27 元，應找 23 元。20 元一枚加 1 元三枚，或 10 元兩枚加 1 元三枚，皆在給定庫存內。檢查大字、高對比、簡明指引及切換英文。
-5. 在原瀏覽器重新整理，核對已儲存的線上草稿。裝置不允許儲存時只保證當頁可操作。分享前清除測試資料，勿拿測試紀錄當真人使用成果。
+1. In a browser with no SkillAccess data, open **Pick an order**, scenario 1. The order calls for two oat milks, one strawberry jam, and zero lemon sodas. Select **Start the task** and pack two oat milks and a lemon soda. Select **Check my work**, correct the order, and check again. Record the recommendation on the completion screen. To demonstrate an independent challenge, select **Start an independent challenge** and try scenario 12. To show a paper order with the same total, stay on the scenario 1 completion screen for the next step.
+2. Select **Try another scenario on paper**. With scenario 1 as the only completed Pick an order scenario, the worksheet opens at scenario 2. Use **Scenario number** to select 3 and compare it with scenario 1. Both call for three items, with different correct contents. Fold back the answer, submit the original basket from scenario 1 once, and then correct each line. Paper practice adds no online record.
+3. Select **Back to completed practice**, then **View my work**. Select the practice record and enter “Let me finish reading the order first” under **Write your own sentence (optional)**. Select **Include this sentence on my work card**, then edit the sentence. Verify that the edited version needs fresh permission to appear in the preview or printout. Leave the portfolio to clear the custom text.
+4. To show more than one valid answer, open **Make change**, scenario 1. The customer pays NT$50 and the price is NT$27, so the change is NT$23. One NT$20 coin plus three NT$1 coins works, as do two NT$10 coins plus three NT$1 coins. Both are within the available coin inventory. In **Learning settings**, check **Larger text**, **High contrast**, and **Shorter instructions**. Use the language switch to check Traditional Chinese and return to English.
+5. Refresh in the same browser and check that saved online drafts remain. If the device blocks storage, practice is available in the current page. Clear test data before sharing and keep those records out of any account of real learner use.
 
-題目、錢箱、商品與訂單都是自編練習資料。計算可查 [practice.ts](../web/lib/practice.ts)。每項顯示本機目前紀錄中相異的情境數，最多 12 種。前 3 題保留舊資料，新增 9 題以固定規則改變訂單、效期、庫存或找零額。題庫有上限，不能排除記憶效應。重複完成同一題不會多算一種，提示次數、能力與獨立完成程度不能從此數字推論。
+The scenarios, till inventory, products, and orders are original practice data. For each task, the app counts the distinct scenarios in current local records, up to 12. The first three preserve existing data, and nine generated scenarios vary the orders, expiration dates, inventory, or change amounts according to fixed rules. A finite bank leaves room for memorization. Repeating a scenario does not increase the count, and the count does not show hint use, ability, or the level of independence. [Calculation and scenario logic](../web/lib/practice.ts)
 
-Chromium 曾開啟揀貨與上架前三題並核對紙本答案。揀貨第 1、3 題的答案總數同為三件，但品項與數量分配不同。軟體檢查涵蓋題目和回饋，初次實習的青年能否自行修正仍待試辦。
+A prior Chromium check opened the first three scenarios for Pick an order and Arrange a shelf and compared their worksheet answers. Pick an order scenarios 1 and 3 both required three items, with different products and quantities. The software check covered the scenarios and feedback. A pilot still needs to establish whether young people preparing for their first internship can correct their own errors.
 
-## 試辦及可持續方式
+## Pilot and Ongoing Support
 
-建議職涯中心準備 12 組回收空盒，24 人分兩組，每人一份第 1 題和第 3 題。每面按 NT$1、單面列印，24 × 2 × 1 ＝ NT$48。改成舊單共看黑板、只印新單則 NT$24。另預留 30 分鐘備課和 25 分鐘課堂，未計人力、額外可及版本與設備。皆為試算，尚未詢價或獲得承諾。
+The proposed pilot calls for a career center to prepare 12 sets of reused empty packages for 24 participants in two groups. Print one copy each of scenarios 1 and 3 per person. At NT$1 per single-sided page, 24 × 2 × NT$1 = NT$48. Displaying the first order on a board and printing only the second would cost NT$24. Allow 30 minutes for preparation and 25 minutes of class time. The estimates exclude staff costs, additional accessible formats, and equipment. The team has obtained no quotes or commitments.
 
-5 分鐘用第 2 題示範、15 分鐘兩輪交貨、5 分鐘揭答。以完成兩輪的人為分母，若至少 20 人完成且其中八成在第二張單首次核對就逐項正確，且分組看過題序差異，才考慮再試一班。若有人看不清標籤、被迫公開偏好，先停止並修正。學期末由職涯教師複核題單和實習現場的品項差異。這些是試辦決策條件，沒有實測結果。
+Allow 5 minutes to demonstrate scenario 2, 15 minutes for two rounds of order handoffs, and 5 minutes to reveal the answers. Use participants who finish both rounds as the denominator. Consider a second class only if at least 20 finish, 80% of those participants get every line on the second order right on the first check, and the team has reviewed results by group for effects of order sequence. Stop and make changes first if anyone cannot read the labels or is required to disclose a preference. At the end of the semester, a career teacher would compare the worksheets with the types of products used at internship sites. These are proposed pilot decision criteria, with no measured results.
 
-## 2026–2027 賽季送件規則（歷史查考）
+## 2026–2027 Submission Rules (Season Reference)
 
-當季初賽採線上書面作答。表格分為五部分、共八題，另有隊伍資料欄。[線上參賽平台](https://wsi.awardsplatform.com/) · [官方離線表格](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
+The first round used an online written submission. The entry form had five sections, eight questions, and team information fields. [Submission platform](https://wsi.awardsplatform.com/) · [Official offline entry form](https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf)
 
-| 部分 | 作答內容 |
+| Section | Questions |
 |---|---|
-| I | 1. 作品名稱。2. 選擇的挑戰。 |
-| II | 3. 誰遇到什麼問題。4. 問題的根因及影響。 |
-| III | 5. 解法如何運作、回應挑戰，以及和既有做法的差異。 |
-| IV | 6. 適合的支持單位類型。7. 如何取得支持及維持運作。 |
-| V | 8. 實際學到什麼，以及下一個想探究的問題。 |
+| I | 1. Entry name. 2. Selected challenge. |
+| II | 3. Who experiences the problem and what it is. 4. Its root cause and impact. |
+| III | 5. How the solution works, how it addresses the challenge, and how it differs from existing approaches. |
+| IV | 6. The type of organization suited to support it. 7. How the team would secure support and sustain the project. |
+| V | 8. What the student actually learned and what they want to investigate next. |
 
-依當季規則，初賽圖片選填且不計分，各題前十名另交一分鐘提案影片，下一輪評審同看原提案與影片。圖片構想是用三格圖呈現漏件提示、桌面換題與自主分享，使用虛構資料。
+Under that season's rules, first-round images were optional and unscored. The top 10 entries in each challenge submitted a one-minute pitch video. Judges in the next round reviewed the original proposal alongside the video. One proposed image uses three panels to show missing-item feedback, a new order at a table, and learner-controlled sharing, all with fictional data.
 
-### 當季參賽條件與揭露規定
+### Eligibility and Disclosure
 
-- Impact League 規定年齡 13–24 歲、每隊 1–4 人、每隊每題一件。未滿 18 歲由家長或法定監護人代為閱讀並同意。送件時作品須為原創且未曾投過 WSI，也要確認素材使用權與出鏡同意。[參賽協議](https://innovation.nfte.com/participation-agreement/)
-- 支援的作答語言包含英文、西班牙文、簡體中文、阿拉伯文和印地文。初審以書面作答。評審看得到隊名與選交圖片，截圖使用無個資的練習資料。[社群執行指南第 6–9 頁](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
-- 參賽指南第 3 頁提到同帳號可管理多件，第 11 頁 FAQ 提到每件需不同電郵。兩處說明有差異。這份紀錄未核實平台的實際作法，也未核實登入後的字數、附件大小、圖檔及決賽影片規格。
-- NFTE 要求據實揭露所用工具、用途及使用範圍，送件內容須符合學生原創性要求。[NFTE AI 使用指南第 11 頁](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
+- Impact League entrants had to be 13–24 years old, with one to four people per team and one entry per team per challenge. A parent or legal guardian had to read and agree to the terms on behalf of entrants under 18. Submissions had to be original and could not have been previously entered in WSI. Teams also had to confirm rights to materials and consent from people appearing on camera. [Participation agreement](https://innovation.nfte.com/participation-agreement/)
+- Accepted response languages included English, Spanish, Simplified Chinese, Arabic, and Hindi. First-round judging used written responses. Judges could see team names and any optional images. Screenshots use practice data with no personal information. [Community implementation guide, pp. 6–9](https://innovation.nfte.com/wp-content/uploads/2026/09/WSI_Community_Implementation_Guide_ENG_2026.pdf#page=6)
+- Page 3 of the competitor guide says one account can manage multiple entries, while the page 11 FAQ calls for a different email address for each entry. The guide gives two different instructions. The platform's actual behavior remains unverified, along with post-login word limits, attachment size and image requirements, and final-round video specifications.
+- NFTE requires accurate disclosure of the tools used, their purpose, and the scope of their use. Submission content must meet student originality requirements. [NFTE AI Usage Guide, p. 11](https://innovation.nfte.com/wp-content/uploads/2025/07/NFTE-Artificial-Intelligence-AI-Usage-Guide-1.pdf#page=11)
 
-## 如果下一屆只拿到這份教材
+## Handoff to Next Year's Students
 
-建議由職涯中心保管一套空盒、空白紙單和答案。每學期預留資訊社 45 分鐘以校內電腦重建靜態網頁、核對雙語和列印，教師 15 分鐘複算同件數錯單及兩種找零解。接手人須能在 1 號單找出誤拿的汽水、在 3 號單完成紙本交貨，並在未勾選時印出不含挑戰方式的成果卡。任一不符，暫停發新版，先用上學期核對過的紙單。
+The career center could keep a set of empty packages, blank worksheets, and answers. Each semester, budget 45 minutes for the school computing club to rebuild the static site on a school computer and check both languages and printing. Allow another 15 minutes for a teacher to verify the incorrect order with the matching total and the two valid ways to make change. The new team should be able to identify the extra soda in order 1, complete order 3 on paper, and print a work card that omits the challenge outcome when it has not been selected. If any check fails, hold the new version and use the last semester's verified worksheets.
 
-若一學期兩班各 24 人，共用 12 組空盒，按每面 NT$1，紙單 NT$96，另需兩次備課各 30 分鐘及上述維護 60 分鐘，共 120 分鐘課外人力，不含上課。提請職涯中心由教材費支應。若無此資源，改共看第一張單，兩班共 NT$48，記錄共看造成的提示差異。上述人選、時數與經費均為提案。
+For two classes of 24 that share 12 sets of empty packages in one semester, worksheets would cost NT$96 at NT$1 per page. Two 30-minute preparation sessions plus 60 minutes of maintenance add up to 120 minutes of staff and club time outside class. The career center could cover printing from its materials budget. If that funding is unavailable, display the first order to each group and print only the second order for each learner. The cost drops to NT$48 for the two classes. Record any changes in the prompts students receive when they view the first order together. The people, time commitments, and funding are all proposals.
 
-## 學生自測思考題
+## Student Self-Check
 
-先反摺第 2 題紙本答案。維持總數，把一件蜂蜜換成蘋果汁，分別用螢幕提示和紙本找錯。各要看哪一行才會注意到差異？有了紙本，哪些步驟仍值得保留線上提示？
+Fold back the answer on the worksheet for scenario 2. Swap one honey for one apple juice, keeping the total unchanged. Try spotting the error with screen feedback and then on paper. Which line did you need to read in each version to catch the discrepancy? If you have the paper worksheet, which steps would still benefit from a prompt on screen?
 
-可記下原先的判斷、實際觀察、因此保留或調整的做法及下一個驗證問題。當季書面提案的第 V 部分著重學生自己的實際經驗。
+Write down what you first thought, what you observed, what you would keep or change, and what you would check next. Section V of the season's written submission asks about the student's own experience.

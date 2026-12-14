@@ -1,45 +1,53 @@
-# 專案範圍與驗收
+# Project Scope and Verification
 
-## 專案摘要
+## Project Summary
 
-讓青年依偏好練習零售職務，整理可自行分享的工作成果。
+SkillAccess helps young people practice retail tasks with the support they prefer and choose which samples of their work to share.
 
-## 本階段目標
+## Current Goals
 
-- 階段：競賽／展示。已完成 NFTE WSI 2026–2027 報名，入圍及成績資訊未提供。
-- 青年可以按自己的步調閱讀指引及操作，不受計時限制，並自主挑選練習成果與工作支持偏好分享。
+- Competition and demo stage. The team completed registration for NFTE WSI 2026–2027. Advancement and judging results are unavailable.
+- Learners can read instructions and practice at their own pace, with no timer. They choose which practice results and workplace support preferences to share.
 
-## 範圍
+## Scope
 
-- 職務練習包含揀貨、上架、補貨、找零與訂單核對，每項 12 個情境。逐項核對後可自行修正，完成後可換同一職務的另一個情境驗證。
-- 獨立挑戰分別記錄首次核對成功，以及使用提示或核對回饋後通過。舊紀錄沿用原來的完成資訊。
-- 離線實作單提供相同的五類題目與編號，從完成頁開啟時會優先帶入另一個沒在線上做過的情境。可換題、預覽核對方式及列印。教材允許用手邊物品操作，不產生線上紀錄。
-- 輔助偏好包含語言、大字、高對比、簡明指引及裝置可用的本機朗讀。
-- 練習作品集保留通過核對的操作結果，顯示每項練過的不同情境數。使用者可勾選每種任務最近一次的具體操作紀錄與工作支持，可另外加上挑戰完成方式和下一步練習，列印或儲存為 PDF。另可自己寫一句話，必須勾選才加入卡片，離開成果頁後清空。
+- Learners can practice picking an order, arranging a shelf, restocking inventory, making change, and checking a dispatch. Each task has 12 scenarios. Learners can check individual items, correct their work, and then try another scenario for the same task.
+- Independent challenges separately record a first-check pass and a pass after using a hint or check feedback. Older records retain their original completion information.
+- Offline worksheets use the same five tasks and scenario numbers. When opened from a completion screen, a worksheet prioritizes a different scenario the learner has yet to complete online. Learners can change the scenario, preview the answer section, and print. They can practice with items they have on hand, with no online record created.
+- Support preferences include language, larger text, high contrast, shorter instructions, and read-aloud using a local voice when available on the device.
+- The practice portfolio keeps results that pass the check and shows the number of distinct scenarios completed for each task. Learners can select the latest concrete result for each task and their work support preferences, optionally include the challenge outcome and next practice step, and print or save the card as a PDF. They can also write their own sentence. It appears on the card only after they opt in and clears when they leave the portfolio.
 
-## 非本階段範圍
+## Project Boundaries
 
-- 進度只存於本機，不收集個資或連接付費服務。
-- 未確認的帳號、付款、個資、正式營運、production 資料與外部服務不因構想而自動納入。
-- 未被真實需求使用的元件、共用套件與基礎設施不先建立。
+- Progress stays on the device. The project collects no personal data and connects to no paid services.
+- Accounts, payments, personal data processing, live operations, production data, and external services require explicit confirmation before entering scope.
+- Add components, shared packages, or infrastructure only when a real need calls for them.
 
-## 驗收方式
+## Verification Criteria
 
-- 以主要使用流程、錯誤情境、資料結果與實際執行的品質指令驗收。
-- 無法自動驗證的項目需記錄人工步驟、預期結果與限制。
+- Check the main user flows, error scenarios, resulting data, and the results of the project's quality commands.
+- For items that require manual verification, record the steps, expected results, and limitations.
 
-每項任務有三個情境的版本於 2026 年 12 月 13 日以 Chromium 在 320px 大字、高對比模式切換中英文實作單。五項任務各三個情境、兩種語言共輸出 30 份 PDF，逐份檢查為單頁 A4 且有核對區。預覽未新增線上紀錄，返回時焦點回到原入口。另於 390px 操作揀貨，少放一件燕麥奶時出現提示，修正通過後顯示已練 1／3 種，核對列印未包含取消勾選的偏好與情境涵蓋數。
+### Prior Verification
 
-題庫擴充至 60 題後，21 項單元測試涵蓋 60 題的解法、題號、草稿與舊資料相容性。Chromium 於 390px 完成揀貨第一題，確認直接切到紙本第二題，返回後焦點回到原按鈕。於 320px 改選第 12 題並核對單頁 A4，另以 1280px 的鍵盤 Tab、數字 4 和 Enter 選到第 4 題。成果卡 PDF 在未勾選時不含測試句，勾選後才印出。修改會取消分享，離開重進已清空。原版上架前兩題的日期不同，但排序位置相同。
+On December 13, 2026, a Chromium check of the three-scenario-per-task version switched the worksheets between Traditional Chinese and English at a 320px viewport with larger text and high contrast enabled. The check produced 30 PDFs across the five tasks, three scenarios per task, and two languages. Each was a single A4 page with an answer section. Previewing added no online record, and returning restored focus to the control that opened the worksheet. A separate 390px test of Pick an order showed feedback when one oat milk was missing. After correction, the app showed 1 of 3 scenarios completed. The print check confirmed that the selected output omitted unchecked preferences and scenario counts.
 
-新增獨立挑戰後，26 項單元測試通過。Chromium 在 390px 繁中介面實測揀貨第 1 題，用一件檸檬汽水替代草莓果醬。總數相同時仍指出兩項差異，修正後推薦第 12 題，首次核對成功會獨立記錄。在 320px 英文大字、高對比與減少動態模式，以鍵盤操作並確認重開後仍保留使用提示的狀態。在 1280px 英文介面核對找零的兩種差額，並以空白鍵、數字 4、Enter 選取紙本第 4 題。中、英文各一份實作單用 Chromium 輸出為單頁 A4。成果卡改選任務或取消再勾選時，完成方式及下一步在預覽與 PDF 均須重新選擇。另以自行建立的紀錄驗證做完 12 題後仍能換另一個情境複習，同題紀錄不會重複計入。
+After the bank expanded to 60 scenarios, 21 unit tests covered solutions across all 60, scenario numbering, drafts, and compatibility with older records. A Chromium run at 390px completed Pick an order scenario 1, opened the worksheet directly at scenario 2, and verified that focus returned to the original button. At 320px, scenario 12 printed as a single A4 page. At 1280px, Tab, 4, and Enter selected scenario 4. The work card PDF excluded the test sentence before opt-in and included it after opt-in. Editing cleared the sharing selection, and leaving and reopening the portfolio cleared the sentence. The first two Arrange a shelf scenarios use different dates but have the same correct order.
 
-尚未實測實體印表機、輔助科技、實體手機、真人學習成效或就業結果。這些紀錄只適用於測過的條件。
+After independent challenges were added, 26 unit tests passed. In Chromium at 390px with the Traditional Chinese interface, the tester replaced strawberry jam with lemon soda in Pick an order scenario 1. The check showed both discrepancies even though the total count matched. After correction, the app recommended scenario 12 and recorded a first-check challenge pass separately. In English at 320px, with larger text, high contrast, and reduced motion, the tester used the keyboard and confirmed that hint use persisted after reopening the attempt. In English at 1280px, the tester checked two change discrepancies and selected paper scenario 4 with Space, 4, and Enter. Chromium produced one single-page A4 worksheet PDF in each language. Changing the selected task or deselecting and reselecting it required the tester to select the challenge outcome and next practice step again for both the preview and PDF. With manually created records for all 12 scenarios, the tester confirmed that another scenario could still be selected for review and that repeating a scenario did not increase the distinct count.
 
-## 未決定事項
+Physical printers, assistive technology, physical phones, learning outcomes with participants, and employment outcomes remain untested. The recorded findings apply to the conditions described above.
 
-- 若要試辦，先確認使用場域、學員需要的提示方式、教具與紙本尺寸，見[競賽研究](competition.md)。
+## Open Questions
 
-## 介面
+- Before a pilot, confirm the setting, the kinds of prompts learners need, the practice materials, and the printed worksheet size. See the [competition research](competition.md).
 
-- 預設繁體中文，可切換英文。
+## Interface
+
+- The site opens in English on first use. Users can switch to Traditional Chinese.
+
+## English edition checks (December 14, 2026)
+
+Lint, type checking, all 27 unit tests and the static build passed. With the browser locale set to Traditional Chinese, a fresh Chrome session opened in English at viewport widths of 320 and 1440 pixels. Switching to Traditional Chinese worked at both widths without horizontal overflow. The selected language survived a reload in the same browser.
+
+At a 390-pixel viewport, Chrome exported the first order-picking worksheet in English on one A4 page. These checks cover browser output only. Physical printing and participant outcomes remain unverified.

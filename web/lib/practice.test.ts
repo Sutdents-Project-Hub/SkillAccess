@@ -2,6 +2,13 @@ import assert from "node:assert/strict"
 import test from "node:test"
 import { challengeOutcome, coinTotal, coins, countScenarios, differences, formatExpiry, freshState, initialValues, limits, newAttempt, readState, recommendChallenge, rememberDifferences, saveAttempt, scenarioFor, startChallenge, taskIds, validate, variantCount, worksheetAnswer, worksheetVariant, type Attempt, type RecordItem, type Scenario } from "./practice.ts"
 
+test("English is the default unless a learner saved a valid preference", () => {
+  assert.equal(readState(null).language, "en")
+  for (const language of ["zh", "en", "unknown"]) {
+    assert.equal(readState(JSON.stringify({ ...freshState(), language })).language, language === "zh" ? "zh" : "en")
+  }
+})
+
 function solve(scenario: Scenario): number[] {
   if (scenario.kind === "shelf") return [...scenario.labels].sort().map((label) => scenario.labels.indexOf(label))
   if (scenario.kind === "change") {

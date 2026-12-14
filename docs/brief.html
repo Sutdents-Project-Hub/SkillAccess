@@ -1,120 +1,270 @@
-<!DOCTYPE html><html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SkillAccess｜競賽研究摘要</title>
-<style>:root{--c:#2446b7;--bg:#ecf1ff}
-@page{size:A4;margin:0}
-*{box-sizing:border-box}
-body{margin:0;color:#172238;background:#e5e7ed;font:11.3pt/1.62 "PingFang TC","Microsoft JhengHei",sans-serif;print-color-adjust:exact;-webkit-print-color-adjust:exact}
-article{margin:14px auto;background:white;width:210mm;min-height:296.6mm;padding:12mm 16mm 10mm;display:flex;flex-direction:column;break-after:page}
-article:last-child{break-after:auto}
-header,footer,.mark,.block{display:flex;align-items:center}
-header,footer{justify-content:space-between}
-header{border-bottom:2px solid var(--c);padding-bottom:12px;margin-bottom:20px}
-header,.mark,h1,h2,strong,b,a{color:var(--c)}
-.mark{font:bold 16pt Arial;gap:9px}
-svg{width:32px;height:32px}
-small,footer,header>span,.refs{font-size:9pt;line-height:1.5;font-weight:500;color:#465267}
-header>span{letter-spacing:.07em}
-h1,h2,p{margin:0}
-h1{font-size:22pt;line-height:1.32;letter-spacing:-.02em;margin:6px 0 4px;color:#172238}
-h2{font-size:14.3pt;line-height:1.4;margin:17px 0 5px}
-p+p{margin-top:6px}
-p{text-wrap:pretty}
-.lead{color:var(--c);font-weight:600;font-size:12.4pt}
-.fig{background:var(--bg);padding:15px 18px 16px;margin:17px 0 0;border-left:4px solid var(--c)}
-.fig h2{margin-top:0}
-.fig table{width:100%;border-collapse:collapse;font-size:10.6pt;margin:10px 0 11px;text-align:right}
-.fig td,.fig th{padding:6px 4px;border-top:1px solid #9ba5ba;border-bottom:1px solid #9ba5ba;font-variant-numeric:tabular-nums}
-.fig tr>:first-child{text-align:left;color:var(--c);font-weight:650;white-space:nowrap;padding-right:13px}
-.pair td:last-child{text-align:left}
-.money tr:first-child th{font-size:9.6pt;color:var(--c);font-weight:600}
-.money tr:nth-child(3) td:nth-child(3){color:#993311;font-weight:700}
-.block{align-items:baseline;margin-top:8px}
-.block b{flex:0 0 105px}
-.rule{border-top:1px solid #ccd0da;padding-top:12px;margin-top:15px}
-.end{margin-top:auto}
-.refs{padding-top:14px}
-.refs a{margin-right:12px;text-decoration-thickness:.7px;text-underline-offset:2px;white-space:nowrap}
-footer{border-top:1px solid #ccd0da;padding-top:9px;margin-top:12px}
-footer b{font-weight:600;letter-spacing:.1em}
-.write{margin-top:11px;height:30px;border-bottom:1px solid #81899b;background:linear-gradient(#81899b,#81899b) top/100% 1px no-repeat}
-.fine{margin-top:9px;font-size:9.6pt;color:#38435b}
-.flag{font-size:10pt;font-weight:650;color:var(--c);letter-spacing:.02em}
-.next{font-size:19pt}
- @media print{article{margin:0}
-body{background:white}
-}
- @media screen and (max-width:800px){article{margin:0 0 6px;width:100%;min-height:0;padding:22px 5%}
-h1{font-size:19pt}
-.mark{font-size:12pt}
-header>span{font-size:8pt}
-header{gap:12px;flex-wrap:wrap}
-.fig{padding:12px 10px}
-.fig table,.money tr:first-child td{font-size:9pt}
-.fig td,.fig th{padding:5px 2px}
-.fig tr>:first-child{white-space:normal;padding-right:5px}
-.block b{flex-basis:75px}
-.refs a{line-height:2}
-.write{display:none}
-}
- th{text-align:inherit}
-.fig table{font-variant-numeric:tabular-nums}
-.fig tr>th:first-child{padding-right:10px}
-.skill article:first-child .fig{margin-top:24px;padding-block:20px}
-.skill article:first-child .fig td,.skill article:first-child .fig th{padding-block:11px}
-.skill article:first-child h2{margin-top:19px}
-.skill article:first-child .fig h2{margin-top:0}
-@media screen and (max-width:600px){.money .fig th{font-size:9pt}
-.fig tr>th:first-child{padding-right:4px}
-}
-</style>
-<body class="skill">
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SkillAccess | NFTE Competition Brief</title>
+  <style>
+    :root {
+      --ink: #172238;
+      --muted: #43526a;
+      --blue: #2446b7;
+      --tint: #edf2ff;
+      --line: #c6d0e2;
+    }
+    @page { size: A4; margin: 0; }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: #e8edf5;
+      color: var(--ink);
+      font: 15px/1.5 system-ui, sans-serif;
+    }
+    .sheet {
+      display: flex;
+      flex-direction: column;
+      width: min(210mm, 100%);
+      min-height: 296.5mm;
+      padding: 12mm 15mm 10mm;
+      margin: 24px auto;
+      background: #fff;
+      box-shadow: 0 6px 28px #17223814;
+    }
+    .masthead, .folio, .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .masthead, .folio {
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+    .masthead {
+      padding-bottom: 12px;
+      margin-bottom: 23px;
+      border-bottom: 2px solid var(--blue);
+    }
+    .brand {
+      gap: 8px;
+      color: var(--blue);
+      font-size: 20px;
+      font-weight: 750;
+      letter-spacing: -.035em;
+    }
+    .brand svg { width: 27px; height: 27px; }
+    .series, .context, .status, .refs, .folio {
+      font-size: 12px;
+    }
+    .series, .status, .folio { color: var(--muted); }
+    .series, .context {
+      font-weight: 700;
+      letter-spacing: .07em;
+      text-transform: uppercase;
+    }
+    h1, h2, p, dl { margin: 0; }
+    h1 {
+      max-width: 24ch;
+      margin: 5px 0 9px;
+      font: 700 42px/1.08 Georgia, serif;
+      letter-spacing: -.035em;
+      text-wrap: balance;
+    }
+    h2 {
+      margin: 18px 0 5px;
+      font-size: 19px;
+      line-height: 1.23;
+      letter-spacing: -.022em;
+    }
+    p + p { margin-top: 7px; }
+    p { text-wrap: pretty; }
+    .context, .lead { color: var(--blue); }
+    .lead { font-size: 16px; font-weight: 600; }
+    .status { margin-bottom: 11px; }
+    .advice {
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+      margin-top: 13px;
+    }
+    .inset {
+      margin-top: 16px;
+      padding: 13px 16px;
+      border-left: 4px solid var(--blue);
+      background: var(--tint);
+      break-inside: avoid;
+    }
+    .inset h2 { margin-top: 0; color: var(--blue); }
+    .inset strong, .advice strong, dt { color: var(--blue); }
+    table {
+      width: 100%;
+      margin: 10px 0;
+      border-collapse: collapse;
+      background: #fff;
+      font-size: 13px;
+      text-align: left;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-block: 1px solid var(--line);
+      vertical-align: top;
+    }
+    th { width: 23%; color: var(--blue); }
+    dl { display: grid; gap: 6px 12px; grid-template-columns: 104px 1fr; }
+    dt { font-weight: 700; }
+    dd { margin: 0; }
+    .writing-space {
+      height: 24px;
+      margin-top: 8px;
+      border-block: 1px solid #8493ae;
+    }
+    .note { margin-top: 8px; font-size: 13px; color: var(--muted); }
+    .end { margin-top: auto; padding-top: 17px; }
+    .refs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 4px 13px;
+      color: var(--muted);
+    }
+    .refs b { font-weight: 700; }
+    a { color: var(--blue); text-underline-offset: .16em; }
+    .folio {
+      margin-top: 9px;
+      padding-top: 8px;
+      border-top: 1px solid var(--line);
+    }
+    .folio b {
+      color: var(--blue);
+      font-variant-numeric: tabular-nums;
+      letter-spacing: .09em;
+    }
+    @media print {
+      body { font-size: 14px; line-height: 1.38; }
+      .masthead { margin-bottom: 17px; }
+      h1 { font-size: 37px; }
+      h2 { margin-top: 14px; }
+      .lead { font-size: 15px; }
+      .inset { margin-top: 13px; padding-block: 10px; }
+      .end { padding-top: 12px; }
+      .sheet {
+        width: 210mm;
+        margin: 0;
+        box-shadow: none;
+        break-after: page;
+        print-color-adjust: exact;
+      }
+      .sheet:last-child { break-after: auto; }
+    }
+    @media screen and (max-width: 640px) {
+      .sheet { padding: 24px clamp(16px, 4vw, 28px); margin: 0 0 8px; min-height: 0; }
+      .masthead { gap: 5px 10px; margin-bottom: 17px; }
+      h1 { font-size: clamp(31px, 6.5vw, 42px); }
+      h2 { margin-top: 16px; }
+      .inset { padding: 12px; }
+      th, td { padding: 6px 5px; }
+      dl { grid-template-columns: 1fr; gap: 4px; }
+      dd + dt { margin-top: 5px; }
+      .writing-space { display: none; }
+    }
+  </style>
+</head>
+<body>
 <main>
-<article>
-<header><span class="mark"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d='M3 11h26v16H3zM3 11l5-6h16l5 6M16 5v6M9 18l4 4 9-8'/></svg>SkillAccess</span><span>NFTE &nbsp; / &nbsp; IMPACT LEAGUE &nbsp; 2026–27</span></header><section>
-<div class="flag">Fifth Third Bank  ·  Skills for Success　 /　SDG 04</div>
-<h1>數出三件，怎麼還是送錯貨？</h1>
-<p class="lead">門市換單練習　｜　螢幕指出哪件拿錯，換一張紙單看能否自己發現。</p>
-<h2>第一次上工，哪一步最需要有人提醒？</h2>
-<p>SkillAccess 讓即將到門市實習、偏好分步提示的臺灣 15–24 歲青年，在交貨前練習抓錯。線上按品項核對，修正後再依出錯情形挑一張不同的單。學員可以挑戰不看提示，也能隨時求助。</p>
-<p>全聯「小時達」由門市揀貨。心路基金會記錄一位新手補貨時反覆堆疊乳品，就服員示範一次處理同款商品。因此每個提示只說一個能立刻改的動作。若卡在辨認包裝，仍需到現場練習。</p>
-<div class="fig">
-<h2>只數件數，兩袋都過關</h2>
-<p>第 1 單若把果醬換成汽水，畫面會指出漏拿和多拿的品項。首次做完這一題，系統會推薦第 12 單，讓學員再分辨該拿的果醬和該放回的汽水。若要試試能否把技巧帶到桌上，可另拿第 3 單和空盒，將答案折到背面。</p>
-<table aria-label="只數件數，兩袋都過關">
-<tr><th scope="row">練習單  01</th><td>燕麥奶 × 2</td><td>草莓果醬 × 1</td><td>檸檬汽水 × 0</td></tr>
-<tr><th scope="row">新訂單  03</th><td>檸檬汽水 × 0</td><td>蜂蜜 × 2</td><td>燕麥奶 × 1</td></tr>
-</table>
-<p>把第一袋照搬過去，會多出一件燕麥奶和一件果醬，少了兩件蜂蜜。紙單讓帶教者看見學員有沒有放回不該拿的商品。螢幕能檢查輸入，無法代替這一步。</p></div>
-<h2>把下一次需要的幫助帶到門市</h2>
-<p>RISE Up 有完整課程與證書，燈號揀貨要有設備。這裡只用共用電腦和空盒，學員能自己選擇要展示哪些任務的最新結果，也能只分享「先讓我看完訂單」，不用公開弱點或診斷。</p>
-<p class="rule"><b>SDG 4.4　</b>把讀單、核貨、說明工作需要拆成可練習的就業技能。五項任務各 12 題。換單第一次就做對，比重做同一題更能檢查是否會用，但仍不等於職能認證。</p></section>
-<div class="end">
-<div class="refs"><a href="https://innovation.nfte.com/impact-challenges/fifth-third-skills-for-success-challenge/">官方題目</a> <a href="https://www.mol.gov.tw/1607/1632/1640/79694/post">勞動部・青年調查</a> <a href="https://www.pxmart.com.tw/Api/Images/uploads/2024_ESG_f1c8184348.pdf#page=18">全聯・報告頁 18</a> <a href="https://bm.nutc.edu.tw/var/file/84/1084/img/2399/177647046.pdf#page=8">中科大・揀貨</a> <a href="https://nrffoundation.org/rise-up/credentials/retail-industry-fundamentals">NRF・RISE Up</a> <a href="https://www.syinlu.org.tw/story/magazine_articles_detail/291">心路・門市輔導</a></div>
-<footer><span>SkillAccess　·　備賽研究　 /　2026.12.14</span><b>01　/　02</b></footer></div>
-</article>
-<article>
-<header><span class="mark"><svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d='M3 11h26v16H3zM3 11l5-6h16l5 6M16 5v6M9 18l4 4 9-8'/></svg>SkillAccess</span><span>NFTE &nbsp; / &nbsp; IMPACT LEAGUE &nbsp; 2026–27</span></header><section>
-<div class="flag">試辦提案　 /　學校與教育體系　 ·　未招募、未取得校方承諾</div>
-<h1 class="next">一堂課，如何分辨學會和記住？</h1>
-<p>職涯中心能安排實習前的教室及空盒，教師能直接觀察交貨。資訊社每學期和教師核對網頁、紙單與答案；無人維護則先用留存的紙本。</p>
-<h2>第一輪怎麼做</h2>
-<div class="block"><b>課前</b>
-<p>職涯教師準備 12 組空盒，確認每位學員能看清標籤。學員自選提示，不公開偏好也能完成。</p></div>
-<div class="block"><b>課中  25 分</b>
-<p>5 分鐘用第 2 題示範。接著 15 分鐘，一組先做第 1 單再做第 3 單，另一組反過來。每輪清籃，最後 5 分鐘揭答。</p></div>
-<div class="block"><b>課後</b>
-<p>教師分組記錄哪一行揀錯，使用輔具不扣分。若數量正確卻不認得包裝，先換實物教具。職涯中心每學期複核。</p></div>
-<p class="rule"><b>成本假設　</b>24 人每人印第 1、3 題各一張，共 48 面 A4。每面 NT$1，合計 NT$48，每人 NT$2。若首輪各組共看題單，只印第二輪則共 NT$24。空盒重用，備課 30 分鐘及設備人力另計。</p>
-<h2>什麼情況下值得繼續？</h2>
-<p>以完成兩輪者為分母，算第二張單首次逐項正確的比例，另列首對次錯及未完成者。兩組分開看，避免某張單特別難。</p>
-<p>有人看不清或被要求公開偏好就先停。至少 20 人完成且其中八成做對第二單，才換班複測。未達先查錯在哪一行。</p>
-<div class="fig">
-<h2>個人實作　 /　為學生反思留一筆紀錄</h2>
-<p>先把果醬換成汽水，自己寫下只看「三件」會給的判斷，再看逐項提示。換一單，試著不看提示交貨。</p>
-<p><strong>親自記錄　</strong>哪一步第一次抓到錯單？如果紙本更快，你會保留哪一個線上提示？下次怎麼檢查？</p>
-<div class="write"></div></div>
-<p class="fine"><strong>資料範圍　</strong>題目使用自編訂單。畫面核對和紙本列印檢查只能確認操作流程，實際工作表現仍需在不同訂單與實物情境中觀察。</p></section>
-<div class="end">
-<div class="refs"><a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf">官方表單</a> <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf">七項評分標準</a></div>
-<footer><span>SkillAccess　·　備賽研究　 /　2026.12.14</span><b>02　/　02</b></footer></div>
-</article>
-</main></body></html>
+  <article class="sheet" aria-labelledby="practice-title">
+    <header class="masthead">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11h26v16H3zM3 11l5-6h16l5 6M16 5v6M9 18l4 4 9-8"/></svg>
+        SkillAccess
+      </span>
+      <span class="series">NFTE Impact League · 2026–27</span>
+    </header>
+
+    <div>
+      <p class="context">Fifth Third Bank Skills for Success · SDG 4</p>
+      <h1 id="practice-title">Three items in the bag. Is it the right order?</h1>
+      <p class="lead">Check the order on screen. Then try to catch the mistake on a new paper order.</p>
+
+      <h2>Practice before the first shift</h2>
+      <p>SkillAccess helps young people ages 15–24 in Taiwan who are preparing for retail internships and prefer step-by-step prompts. They check an order item by item, fix any errors, and get a different order based on what they missed. Learners can try the next order without hints and ask for help whenever they need it.</p>
+      <p>PX Mart picks one-hour delivery orders in its stores. The Syin-Lu Social Welfare Foundation described a new stocker who kept restacking dairy products until a job coach demonstrated handling one product at a time. Each SkillAccess hint gives the learner one immediate action. Recognizing unfamiliar packaging still takes hands-on practice.</p>
+
+      <section class="inset" aria-labelledby="orders-title">
+        <h2 id="orders-title">Both bags pass a count of three</h2>
+        <p>Replace the jam with soda in order 1 and the app flags the missing and extra items. After the first completion of this task, it recommends order 12, where learners again decide how much jam to pick and whether the soda belongs. To check whether that skill carries over to physical items, try order 3 with empty packages and fold the answer out of sight.</p>
+        <table aria-label="Correct quantities for orders 1 and 3">
+          <tbody>
+            <tr><th scope="row">Order 1</th><td>Oat milk × 2</td><td>Strawberry jam × 1</td><td>Lemon soda × 0</td></tr>
+            <tr><th scope="row">Order 3</th><td>Lemon soda × 0</td><td>Honey × 2</td><td>Oat milk × 1</td></tr>
+          </tbody>
+        </table>
+        <p>Reusing the first bag leaves one extra oat milk and one extra jam, with two honeys missing. The screen checks inputs. At the table, a trainer can see whether the learner actually puts back products that belong on the shelf.</p>
+      </section>
+
+      <h2>Let learners ask for the support they want</h2>
+      <p>RISE Up offers a full curriculum and credentials. Pick-to-light practice takes equipment. With a shared computer and empty packages, SkillAccess lets learners choose which recent results to show or simply share a request such as “Let me finish reading the order first.” They can keep any difficulties or diagnoses private.</p>
+      <p class="advice"><strong>SDG Target 4.4.</strong> Reading orders, checking items, and expressing support needs are skills learners can practice across five tasks with 12 scenarios each. Getting a new order right on the first try offers a better check of skill transfer than repeating the same order. The record carries no occupational credential.</p>
+    </div>
+
+    <div class="end">
+      <div class="refs">
+        <b>Sources</b>
+        <a href="https://innovation.nfte.com/impact-challenges/fifth-third-skills-for-success-challenge/">NFTE challenge</a>
+        <a href="https://www.mol.gov.tw/1607/1632/1640/79694/post">Youth employment survey</a>
+        <a href="https://www.pxmart.com.tw/Api/Images/uploads/2024_ESG_f1c8184348.pdf#page=18">PX Mart, p. 18</a>
+        <a href="https://bm.nutc.edu.tw/var/file/84/1084/img/2399/177647046.pdf#page=8">NUTC pick-to-light</a>
+        <a href="https://nrffoundation.org/rise-up/credentials/retail-industry-fundamentals">NRF RISE Up</a>
+        <a href="https://www.syinlu.org.tw/story/magazine_articles_detail/291">Syin-Lu job coaching</a>
+      </div>
+      <footer class="folio"><span>SkillAccess · Competition research · Dec. 14, 2026</span><b>01 / 02</b></footer>
+    </div>
+  </article>
+
+  <article class="sheet" aria-labelledby="pilot-title">
+    <header class="masthead">
+      <span class="brand">
+        <svg viewBox="0 0 32 32" stroke="currentColor" fill="none" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="M3 11h26v16H3zM3 11l5-6h16l5 6M16 5v6M9 18l4 4 9-8"/></svg>
+        SkillAccess
+      </span>
+      <span class="series">NFTE Impact League · 2026–27</span>
+    </header>
+
+    <div>
+      <p class="context">Proposed pilot for schools</p>
+      <h1 id="pilot-title">Can learners apply the skill to a new order?</h1>
+      <p class="status">No participants recruited or school commitments secured.</p>
+      <p>A career center could arrange a classroom and empty packages before internships, and teachers could watch learners hand over orders. Each semester, the school computing club and teachers would check the website, worksheets, and answers. If nobody can maintain the site, use the last verified paper set.</p>
+
+      <h2>Run the first session</h2>
+      <dl>
+        <dt>Before class</dt>
+        <dd>The career teacher prepares 12 sets of empty packages and makes sure everyone can read the labels. Learners choose their prompts and can keep their preferences private.</dd>
+        <dt>25 min in class</dt>
+        <dd>Spend 5 minutes demonstrating scenario 2. Use the next 15 minutes for two rounds. One group does order 1 and then 3. The other goes in reverse. Empty the baskets after each round. Take the last 5 minutes to reveal the answers.</dd>
+        <dt>After class</dt>
+        <dd>The teacher records which lines learners missed, by group. Learners can use assistive tools without penalty. If counts match but packaging is hard to identify, practice with actual packaging first. The career center reviews the materials each semester.</dd>
+      </dl>
+      <p class="advice"><strong>Estimated materials.</strong> For 24 learners, print orders 1 and 3 for each person. At NT$1 per A4 page, 48 pages cost NT$48, or NT$2 per person. Sharing the first order and printing only the second would cost NT$24. Reuse the packages. Allow 30 minutes of preparation and budget separately for equipment and staff time.</p>
+
+      <h2>Decide whether to try another class</h2>
+      <p>Among those who finish both rounds, measure the share who get every line of the second order right on the first try. Track those who get only the first right and those who do not finish. Compare the groups separately in case one order is harder.</p>
+      <p>Pause if anyone cannot read the labels or is asked to disclose a preference. Try another class only if at least 20 learners finish and at least 80% of those learners get the second order right. If the group falls short, start by identifying the lines learners missed.</p>
+
+      <section class="inset" aria-labelledby="reflection-title">
+        <h2 id="reflection-title">Student reflection</h2>
+        <p>Swap the jam for soda. Write down what you would conclude just from counting three items. Then check the feedback for each line. Try a new order and see if you can finish without opening a hint.</p>
+        <p><strong>Record what happened.</strong> When did you first catch the error? If paper was faster, which on-screen prompt would you keep? How will you check the next order?</p>
+        <div class="writing-space" aria-hidden="true"></div>
+      </section>
+      <p class="note"><strong>Evidence limits.</strong> The orders are fictional. Screen and print checks verify how the practice works. Job performance still needs observation with different orders and real products.</p>
+    </div>
+
+    <div class="end">
+      <div class="refs">
+        <b>Sources</b>
+        <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Entry_Form_2026_ENG.pdf">Official entry form</a>
+        <a href="https://innovation.nfte.com/wp-content/uploads/2026/09/Impact_League_Judges_Rubric_2026_ENG.pdf">Seven judging criteria</a>
+      </div>
+      <footer class="folio"><span>SkillAccess · Competition research · Dec. 14, 2026</span><b>02 / 02</b></footer>
+    </div>
+  </article>
+</main>
+</body>
+</html>

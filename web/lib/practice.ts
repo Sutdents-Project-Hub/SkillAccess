@@ -287,7 +287,7 @@ export type State = {
 export const storageKey = "skillaccess.v1"
 
 export function freshState(): State {
-  return { language: "zh", large: false, contrast: false, simple: false, attempt: null, drafts: {}, records: [], selected: [], support: [] }
+  return { language: "en", large: false, contrast: false, simple: false, attempt: null, drafts: {}, records: [], selected: [], support: [] }
 }
 
 export function newAttempt(task: TaskId, records: RecordItem[]): Attempt {
@@ -366,7 +366,7 @@ export function readState(raw: string | null): State {
     }
     if (attempt && attempt.step < 2) drafts[attempt.task] = attempt
     return {
-      language: saved.language === "en" ? "en" : "zh",
+      language: saved.language === "zh" ? "zh" : "en",
       large: saved.large === true, contrast: saved.contrast === true, simple: saved.simple === true,
       attempt, drafts, records,
       selected: Array.isArray(saved.selected) ? [...new Set(saved.selected.filter((id) => isTask(id) && records.some((r) => r.task === id)))] : [],

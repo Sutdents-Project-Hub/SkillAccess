@@ -1,26 +1,24 @@
-# web 元件
+# SkillAccess Web Frontend
 
-## 元件責任
+The web frontend provides retail practice, offline worksheets, learning settings, and a practice portfolio. The browser handles practice data and work card selections. The site opens in English on first use, with a switch to Traditional Chinese.
 
-- 類型：Web 前端
-- 專案：SkillAccess
-- 提供門市職務練習、離線實作單、輔助設定與練習作品集。練習資料與成果卡選項在瀏覽器處理。
+## Technology
 
-## 技術證據
+- Next.js App Router, TypeScript, Node.js 24, and pnpm
+- The package manifest is `package.json`. The application entry point is `app/page.tsx`.
 
-- Next.js App Router、TypeScript、Node.js 24、pnpm
-- Manifest 為 `package.json`，應用入口為 `app/page.tsx`
+## Local Development
 
-## 本機開發
+From `web/`, run the following commands.
 
 ```sh
 pnpm install --frozen-lockfile
 pnpm dev
 ```
 
-本機網址為 [localhost:4311](http://localhost:4311/)。
+Open [localhost:4311](http://localhost:4311/).
 
-## 品質與建置
+## Quality Checks and Build
 
 ```sh
 pnpm lint
@@ -29,29 +27,29 @@ pnpm test
 pnpm build
 ```
 
-建置產物位於 `out/`。可執行 `python3 -m http.server 4311 --bind localhost --directory out` 本機檢查靜態產物。
+The build writes the static site to `out/`. To inspect it locally, run `python3 -m http.server 4311 --bind localhost --directory out`.
 
-## 切換與焦點
+## Navigation and Focus
 
-- 導覽與練習步驟切換先以 `preventScroll` 移動焦點；目標標題離開可視區才立即定位，不啟用全域平滑捲動。
-- 從首頁開始練習，再按「所有練習」（或成果頁返回）時，盡量還原進入前的捲動位置與來源按鈕；「選擇任務」維持刻意定位清單。
-- 主內容與步驟採 160ms 的淡入與 4px 位移，只在切換時播放；數量、提示與輸入更新不重播，減少動態與列印模式停用轉場。
-- 離線實作單可從首頁或完成頁開啟，返回時會還原進入前的位置和入口焦點。在預覽切換語言會保留任務及情境。
+- Navigation and practice steps first move focus with `preventScroll`. If the target heading is outside the viewport, the app scrolls directly to it. The app does not enable global smooth scrolling.
+- When learners enter practice from home and return via **All practice** or from the portfolio, the app attempts to restore their prior scroll position and the button that opened practice. **Choose a task** deliberately moves to the task list.
+- The main content and practice steps use a 160 ms fade and a 4px offset on transitions. Changes to quantities, hints, or inputs leave the transition alone. Reduced-motion and print modes disable it.
+- Learners can open **Offline worksheets** from home or select **Try another scenario on paper** from the completion screen. Returning restores the previous location and focus. Switching languages in the preview preserves the selected task and scenario.
 
-## 核對與換題
+## Checking Work and Switching Scenarios
 
-- 按「核對我的操作」才會看到逐項差異，例如少放、多放、拿到訂單外商品、擺錯位置及找零差額。畫面保留上一次核對結果，讓使用者可以逐項修正再核對。
-- 完成後顯示同一職務的推薦情境和理由，優先選還沒完成且能練相同差異的情境，類型相同時會優先有相同品項。沒有合適情境就依題號輪替。其他題目全做過時，換另一題複習。
-- 按「開始獨立挑戰」直接進入另一題的操作步驟。保留文字或語音讀題及輔助偏好，提示預設收合。第一次核對通過才記為首次通過。開過提示或先核對到差異，修正成功後會記為使用支持通過。一般練習和舊紀錄保持原有的完成資訊。
+- **Check my work** shows itemized feedback for missing or extra quantities, items outside the order, out-of-order products, and differences in change. The most recent feedback remains visible for learners to work through and check again.
+- After completion, the app shows a recommended scenario for the same task and explains its choice. It prefers scenarios that are still incomplete and cover the same kinds of discrepancies, favoring matching products when discrepancy types tie. It proceeds in cyclic scenario order when there is no suitable match. After all other scenarios are complete, it offers another one for review.
+- **Start an independent challenge** opens the work step of another scenario directly. Learners keep their support preferences and can still read or listen to the instructions. Hints start collapsed. A first-check pass is recorded when the first check succeeds without an opened hint. Opening a hint or getting corrective feedback leads to a pass with support once the learner corrects the work. Ordinary practice and older records retain their original completion information.
 
-## 離線實作單與成果
+## Offline Worksheets and the Portfolio
 
-- 五種任務各有 12 個情境，共 60 題。線上練習和紙本共用題目與情境編號。前 3 個情境保留原始內容，後 9 個使用固定規則產生。既有草稿與紀錄可沿用。
-- 線上完成後可換同職務另一題做紙本，優先選從未完成的情境。可在實作單直接選任務和情境編號，也能依序換題。瀏覽器可列印或儲存一張 A4 PDF。
-- 用手邊的物品和紙筆獨立練習。預覽可揭曉答案，紙本可沿底部虛線反摺遮住答案。列印時如瀏覽器另加頁首頁尾，可在列印設定關閉。
-- 紙本留有手寫空間，網站不收集紙本答案。預覽、換題和列印都不記入「我的成果」。練習紀錄的情境數按已完成的線上情境去重，僅在站內顯示。分享卡列出勾選的題號、具體操作紀錄與工作支持偏好。挑戰完成方式和下一步可另外勾選，變更所選紀錄時會清除這兩項勾選。每個職務完成新的一題後，需重新勾選才會分享最新紀錄。核對差異只供個人修正及推薦使用。
-- 成果頁可自填一句工作支持偏好，最多 80 字。文字只存在目前成果頁的記憶體，離開或重設即清空。勾選後才會出現在成果卡及列印，修改文字後需重新勾選。
+- The five tasks have 12 scenarios each, for a total of 60. Online practice and worksheets share the same prompts and numbering. The first three scenarios preserve the original content, and the last nine follow deterministic generation rules. Existing drafts and records remain usable.
+- After completing a scenario online, learners can open a worksheet for another scenario of the same task. The app prefers one they have yet to complete. Use **Retail task** and **Scenario number** to choose directly or **Next scenario** to move through the list. Use **Print / Save PDF** for a single A4 page.
+- Learners can practice independently with items they have on hand, paper, and a pen. They can reveal the answer in the preview or fold back the bottom of the printed sheet along the dashed line to hide it. Turn off browser headers and footers in the print dialog if the browser adds them.
+- Worksheets leave space for handwritten work. The website collects no paper answers. Previewing, changing scenarios, and printing leave **My work** unchanged. The site counts distinct completed online scenarios and shows those counts only in the app. The work card shows selected scenario numbers, concrete results, and work support preferences. Learners can opt into **Share how I completed the challenge** and **Share my next practice step** separately. Changing the record selection clears both. Completing a newer scenario also clears that task's record selection so learners can opt in to sharing the new result. The app uses check discrepancies for personal corrections and recommendations.
+- In **My work**, learners can write their own workplace support preference, up to 80 characters. The text stays in memory only on the current portfolio page and clears when they leave or reset. It appears in the work card preview and printout after they opt in. Editing the sentence requires them to opt in again.
 
-## 環境變數與部署
+## Environment Variables and Deployment
 
-無需環境變數，目前未部署。資料及可用語音的限制見 [系統架構](../docs/architecture.md)。
+The project requires no environment variables and has no deployment. See the [system architecture](../docs/architecture.md) for data handling and the limits of voice support.
